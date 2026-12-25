@@ -922,21 +922,27 @@ h2 {
 
 .funnel-step {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  align-items: center;
+  gap: 6px;
+}
+
+.funnel-label {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.funnel-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
 }
 
 .funnel-bar {
-  height: 36px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  font-weight: 700;
-  min-width: 0;
+  height: 100%;
+  min-width: 8px;
+  border-radius: inherit;
+  background: var(--accent);
 }
 
 .metric-hero {
