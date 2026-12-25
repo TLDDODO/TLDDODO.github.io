@@ -452,11 +452,14 @@
 
   function funnelStep(label, width) {
     return (
-      '<div class="funnel-step"><div class="funnel-bar" style="width:' +
-      Math.max(width, 28) +
-      '%">' +
+      '<div class="funnel-step">' +
+      '<div class="funnel-label">' +
       label +
-      "</div></div>"
+      "</div>" +
+      '<div class="funnel-track"><div class="funnel-bar" style="width:' +
+      width +
+      '%"></div></div>' +
+      "</div>"
     );
   }
 
