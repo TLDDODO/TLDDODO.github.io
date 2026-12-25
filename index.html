@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Yu Chen (陈钰) — MSc Precision Health &amp; Medicine at NUS. Bio × AI, LLM agents for biomedical evidence, real-world clinical data and computational biology.">
+  <meta name="description" content="Yu Chen (陈钰) — MSc Precision Health &amp; Medicine, National University of Singapore. Biomedical AI agents, real-world clinical data, and reproducible bioinformatics pipelines.">
   <meta name="author" content="Yu Chen">
-  <meta name="theme-color" content="#f4f1ea">
-  <title>Yu Chen · Bio × AI</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6e6b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='13' fill='white'%3EYC%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Yu Chen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-sans-serif,system-ui,sans-serif' font-size='12' fill='%23FFFFFF'%3EYC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
@@ -26,155 +26,223 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Yu Chen, home">
-        <span class="brand-mark" aria-hidden="true">YC</span>
-        <span class="brand-text">
-          <strong>Yu Chen</strong>
-          <em>@TLDDODO</em>
-        </span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="#about">About</a>
+      <a class="brand" href="#top">Yu Chen</a>
+      <nav class="site-nav" aria-label="Primary">
         <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
         <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark</button>
       </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7.2 7.2 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </button>
-      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-name">
-      <p class="kicker">MSc Precision Health &amp; Medicine · National University of Singapore · 2025–2027</p>
+    <section class="hero wrap" id="top" aria-labelledby="hero-name">
       <h1 id="hero-name">Yu Chen <span class="hero-zh">陈钰</span></h1>
-      <p class="hero-lead">Bio × AI · LLM agents for biomedical evidence · Real-world clinical data &amp; computational biology</p>
-      <p class="hero-copy">I build open-source tools that keep biomedical claims tied to evidence: protein-interface adjudication with explicit provenance, RNA-seq pipelines on HPC, ICD-9 mapping with human review, and survival models that stay honest about missing clinical data.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#projects">View projects</a>
-        <a class="btn btn-ghost" href="#publications">Publications</a>
-        <a class="btn btn-ghost" href="#contact">Contact</a>
-      </div>
-      <ul class="social-row" aria-label="Public profiles">
-        <li><a href="https://github.com/TLDDODO" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/yu-chen-456b77341" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://orcid.org/0009-0002-3624-9839" rel="noopener noreferrer">ORCID</a></li>
-        <li><a href="https://pypi.org/project/interface-adjudicator/" rel="noopener noreferrer">PyPI</a></li>
-        <li><a href="mailto:e1546946@u.nus.edu">Email</a></li>
-      </ul>
-      <ul class="stat-row" aria-label="Selected facts">
-        <li>
-          <strong>3</strong>
-          <span>peer-reviewed papers · 2 first-author</span>
-        </li>
-        <li>
-          <strong>4</strong>
-          <span>open-source projects</span>
-        </li>
-        <li>
-          <strong>24.7×</strong>
-          <span>HPC speedup</span>
-        </li>
-        <li>
-          <strong>MSc @ NUS</strong>
-          <span>Precision Health, expected May 2027</span>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section wrap" id="about" aria-labelledby="about-title">
-      <div class="section-head">
-        <p class="kicker">01 · About</p>
-        <h2 id="about-title">A research practice at the join of biology and machine intelligence</h2>
-      </div>
-      <div class="about-grid">
-        <div class="prose">
-          <p>I am Yu Chen (陈钰), an MSc student in Precision Health and Medicine at the National University of Singapore (2025–2027, expected May 2027). I previously completed a BSc in Food Science at Tianjin University of Traditional Chinese Medicine (2021–2025). My public work sits at Bio × AI: LLM agents for biomedical evidence, real-world clinical data, and computational biology.</p>
-          <p>The projects on this page are the complete public set. Each card opens a detail view with repository links, verified figures, and an interactive explorer. Walkthroughs that illustrate a method — rather than report a measured result — are labeled as such.</p>
-        </div>
-        <aside class="about-card">
-          <h3>Education</h3>
-          <p>MSc Precision Health and Medicine<br>National University of Singapore<br>2025–2027 · Expected May 2027</p>
-          <p>BSc Food Science<br>Tianjin University of Traditional Chinese Medicine<br>2021–2025</p>
-          <h3>Public identity</h3>
-          <p>Yu Chen · 陈钰 · <a href="https://github.com/TLDDODO" rel="noopener noreferrer">@TLDDODO</a><br>
-          <a href="https://orcid.org/0009-0002-3624-9839" rel="noopener noreferrer">ORCID 0009-0002-3624-9839</a></p>
-        </aside>
-      </div>
+      <p class="hero-sub">MSc Precision Health &amp; Medicine, National University of Singapore (NUS)</p>
+      <p class="hero-copy">Research on biomedical AI agents grounded in structured scientific evidence, real-world clinical data spanning EHR, survival analysis, and clinical NLP, and reproducible bioinformatics pipelines.</p>
+      <p class="link-row" aria-label="Public profiles">
+        <a href="mailto:e1546946@u.nus.edu" data-copy-email>Email</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/TLDDODO" rel="noopener noreferrer">GitHub</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://www.linkedin.com/in/yu-chen-456b77341" rel="noopener noreferrer">LinkedIn</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://orcid.org/0009-0002-3624-9839" rel="noopener noreferrer">ORCID</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://pypi.org/project/interface-adjudicator/" rel="noopener noreferrer">PyPI</a>
+      </p>
+      <p class="copy-status" id="hero-email-status" role="status" aria-live="polite"></p>
     </section>
 
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
-        <p class="kicker">02 · Projects</p>
-        <h2 id="projects-title">Four open-source systems, each with a verified record</h2>
-        <p class="section-lead">Filter by research area, then open a card for the repository, stack, and an interactive explorer.</p>
+        <h2 id="projects-title"><span class="index">01</span> <span class="slash">/</span> Selected Projects</h2>
+        <div class="filter-row" role="toolbar" aria-label="Filter projects by category">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="agents" aria-pressed="false">Agents</button>
+          <button class="filter" type="button" data-filter="rwd" aria-pressed="false">Real-World Data</button>
+          <button class="filter" type="button" data-filter="hpc" aria-pressed="false">HPC</button>
+        </div>
       </div>
 
-      <div class="filter-row" role="toolbar" aria-label="Filter projects by category">
-        <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="pill" type="button" data-filter="Bio × LLM Agents" aria-pressed="false">Bio × LLM Agents</button>
-        <button class="pill" type="button" data-filter="Real-World Data" aria-pressed="false">Real-World Data</button>
-        <button class="pill" type="button" data-filter="Bioinformatics &amp; HPC" aria-pressed="false">Bioinformatics &amp; HPC</button>
-      </div>
-
-      <div class="project-grid" id="project-grid">
-        <article class="project-card" data-category="Bio × LLM Agents" data-project="interface-adjudicator">
-          <button class="card-open" type="button" data-open="interface-adjudicator" aria-haspopup="dialog">
-            <span class="card-kicker">Bio × LLM Agents</span>
-            <h3>interface-adjudicator</h3>
-            <p>LLM agent + MCP server that tells you where two proteins bind, from real evidence, and says so when the evidence conflicts.</p>
-            <ul class="tag-row">
-              <li>Python</li><li>MCP Server</li><li>ReAct Agent</li><li>RAG</li><li>PubMed</li><li>UniProt</li><li>PDB</li>
-            </ul>
-            <span class="card-cta">Open project detail</span>
-          </button>
+      <div class="project-list" id="project-list">
+        <article class="project" data-category="agents" data-project="interface-adjudicator">
+          <div class="project-row">
+            <div class="project-main">
+              <h3>interface-adjudicator</h3>
+              <p>LLM agent + MCP server for evidence-grounded protein–protein binding interface adjudication with explicit conflict reporting.</p>
+            </div>
+            <p class="inline-actions">
+              <a href="https://github.com/TLDDODO/interface-adjudicator" rel="noopener noreferrer">[code]</a>
+              <a href="https://pypi.org/project/interface-adjudicator/" rel="noopener noreferrer">[PyPI]</a>
+              <button class="text-btn" type="button" data-details="interface-adjudicator" aria-expanded="false" aria-controls="details-interface-adjudicator">[details]</button>
+            </p>
+          </div>
+          <div class="panel" id="details-interface-adjudicator">
+            <div class="panel-inner">
+            <p class="meta-line">Python · MCP · ReAct · PubMed · UniProt · PDB</p>
+            <div class="install-row">
+              <code id="install-cmd">pip install interface-adjudicator</code>
+              <button class="text-btn" type="button" id="copy-install">Copy</button>
+              <span class="copy-status" id="copy-install-status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="illust-label">Illustrative Workflow</p>
+            <div class="text-toggle" role="group" aria-label="Adjudication scenario">
+              <button class="is-active" type="button" data-scenario="convergent" aria-pressed="true">Convergent Evidence</button>
+              <button type="button" data-scenario="conflicting" aria-pressed="false">Conflicting Evidence</button>
+            </div>
+            <div class="walkthrough" id="adjudication-walkthrough">
+              <p><span class="mono">PDB</span> A complex structure is present and consistent with the other sources.</p>
+              <p><span class="mono">UniProt</span> Binding annotations align with the structural call.</p>
+              <p><span class="mono">PubMed</span> Citations support the same interface interpretation.</p>
+              <p class="outcome">Grounded call. PDB, UniProt, and PubMed align, so the agent returns a binding-interface statement with explicit provenance.</p>
+            </div>
+            </div>
+          </div>
         </article>
 
-        <article class="project-card" data-category="Bioinformatics &amp; HPC" data-project="rnaseq-hpc-benchmark">
-          <button class="card-open" type="button" data-open="rnaseq-hpc-benchmark" aria-haspopup="dialog">
-            <span class="card-kicker">Bioinformatics &amp; HPC</span>
-            <h3>rnaseq-hpc-benchmark</h3>
-            <p>Bulk RNA-seq pipeline on NUS HPC: 5.8 h → 14 min (24.7×) with Nextflow.</p>
-            <ul class="tag-row">
-              <li>Nextflow</li><li>PBS</li><li>STAR</li><li>RNA-seq</li><li>HPC</li>
-            </ul>
-            <span class="card-cta">Open project detail</span>
-          </button>
+        <article class="project" data-category="hpc" data-project="rnaseq-hpc-benchmark">
+          <div class="project-row">
+            <div class="project-main">
+              <h3>rnaseq-hpc-benchmark</h3>
+              <p>Bulk RNA-seq pipeline on NUS HPC: <span class="mono">20,796 s → 843 s</span> (<span class="mono">24.7×</span> speedup, 3-run mean) with Nextflow 48-core parallelization.</p>
+            </div>
+            <p class="inline-actions">
+              <a href="https://github.com/TLDDODO/rnaseq-hpc-benchmark" rel="noopener noreferrer">[code]</a>
+              <button class="text-btn" type="button" data-details="rnaseq-hpc-benchmark" aria-expanded="false" aria-controls="details-rnaseq-hpc-benchmark">[details]</button>
+            </p>
+          </div>
+          <div class="panel" id="details-rnaseq-hpc-benchmark">
+            <div class="panel-inner">
+            <p class="meta-line">Verified 3-run means. Serial L1 <span class="mono">20,796 s</span> versus Nextflow 48-core <span class="mono">843 s</span> (<span class="mono">24.7×</span>).</p>
+            <div class="text-toggle" role="group" aria-label="Runtime unit">
+              <button class="is-active" type="button" data-unit="s" aria-pressed="true">s</button>
+              <button type="button" data-unit="min" aria-pressed="false">min</button>
+              <button type="button" data-unit="h" aria-pressed="false">h</button>
+            </div>
+            <div class="bars" id="rnaseq-bars">
+              <div class="bar-row">
+                <div class="bar-meta"><span>Serial L1</span><strong data-runtime="20796">20,796 s</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>Nextflow 48-core</span><strong data-runtime="843">843 s</strong></div>
+                <div class="bar-track"><div class="bar-fill is-short" style="width:4.05%"></div></div>
+              </div>
+            </div>
+            </div>
+          </div>
         </article>
 
-        <article class="project-card" data-category="Real-World Data" data-project="icd9-mapper">
-          <button class="card-open" type="button" data-open="icd9-mapper" aria-haspopup="dialog">
-            <span class="card-kicker">Real-World Data</span>
-            <h3>icd9-mapper</h3>
-            <p>ICD-9 chapter mapping pipeline using NLP embeddings with human-in-the-loop validation.</p>
-            <ul class="tag-row">
-              <li>Clinical NLP</li><li>MIMIC-III</li><li>MiniLM</li><li>ClinicalBERT</li><li>Human-in-the-Loop</li><li>Python</li>
-            </ul>
-            <span class="card-cta">Open project detail</span>
-          </button>
+        <article class="project" data-category="rwd" data-project="icd9-mapper">
+          <div class="project-row">
+            <div class="project-main">
+              <h3>icd9-mapper</h3>
+              <p>ICD-9 chapter mapping pipeline using NLP embeddings with human-in-the-loop validation on MIMIC-III Clinical Database Demo v1.4 (<span class="mono">14,567</span> codes; <span class="mono">1,761</span> records / <span class="mono">100</span> subjects / <span class="mono">129</span> admissions; <span class="mono">11,653</span> train / <span class="mono">2,914</span> test).</p>
+            </div>
+            <p class="inline-actions">
+              <a href="https://github.com/TLDDODO/icd9-mapper" rel="noopener noreferrer">[code]</a>
+              <button class="text-btn" type="button" data-details="icd9-mapper" aria-expanded="false" aria-controls="details-icd9-mapper">[details]</button>
+            </p>
+          </div>
+          <div class="panel" id="details-icd9-mapper">
+            <div class="panel-inner">
+            <p class="meta-line">Held-out metrics on <span class="mono">2,914</span> test titles.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Top-1</th>
+                    <th>Top-3</th>
+                    <th>Macro F1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>MiniLM</td>
+                    <td class="mono">0.4423</td>
+                    <td class="mono">0.6935</td>
+                    <td class="mono">0.4119</td>
+                  </tr>
+                  <tr>
+                    <td>ClinicalBERT</td>
+                    <td class="mono">0.4348</td>
+                    <td class="mono">0.6496</td>
+                    <td class="mono">0.3926</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bars">
+              <div class="bar-row">
+                <div class="bar-meta"><span>MiniLM · Top-1</span><strong>0.4423</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:44.23%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>ClinicalBERT · Top-1</span><strong>0.4348</strong></div>
+                <div class="bar-track"><div class="bar-fill is-alt" style="width:43.48%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>MiniLM · Top-3</span><strong>0.6935</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:69.35%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>ClinicalBERT · Top-3</span><strong>0.6496</strong></div>
+                <div class="bar-track"><div class="bar-fill is-alt" style="width:64.96%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>MiniLM · Macro F1</span><strong>0.4119</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:41.19%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>ClinicalBERT · Macro F1</span><strong>0.3926</strong></div>
+                <div class="bar-track"><div class="bar-fill is-alt" style="width:39.26%"></div></div>
+              </div>
+            </div>
+            </div>
+          </div>
         </article>
 
-        <article class="project-card" data-category="Real-World Data" data-project="survival-analysis-dlbcl">
-          <button class="card-open" type="button" data-open="survival-analysis-dlbcl" aria-haspopup="dialog">
-            <span class="card-kicker">Real-World Data</span>
-            <h3>survival-analysis-dlbcl</h3>
-            <p>Survival analysis comparing CoxPH and MTLR for DLBCL overall survival prediction under real-world molecular missingness.</p>
-            <ul class="tag-row">
-              <li>Survival Analysis</li><li>CoxPH</li><li>MTLR</li><li>cBioPortal</li><li>Real-World Data</li><li>Python</li>
-            </ul>
-            <span class="card-cta">Open project detail</span>
-          </button>
+        <article class="project" data-category="rwd" data-project="survival-analysis-dlbcl">
+          <div class="project-row">
+            <div class="project-main">
+              <h3>survival-analysis-dlbcl</h3>
+              <p>Survival analysis comparing CoxPH and MTLR for DLBCL overall survival under 87.5% real-world FISH missingness (<span class="mono">cBioPortal dlbcl_duke_2017</span>, <span class="mono">1,001</span> patients, <span class="mono">125</span> FISH observed).</p>
+            </div>
+            <p class="inline-actions">
+              <a href="https://github.com/TLDDODO/survival-analysis-dlbcl" rel="noopener noreferrer">[code]</a>
+              <button class="text-btn" type="button" data-details="survival-analysis-dlbcl" aria-expanded="false" aria-controls="details-survival-analysis-dlbcl">[details]</button>
+            </p>
+          </div>
+          <div class="panel" id="details-survival-analysis-dlbcl">
+            <div class="panel-inner">
+            <p class="meta-line">CoxPH test C-index on complete-case routes. FISH cytogenetics observed in <span class="mono">125 / 1,001</span> patients.</p>
+            <div class="route-list">
+              <p><span class="mono">Route 1</span> <span class="mono">n = 505</span> · CoxPH <span class="mono">0.885</span> · complete-case clinical</p>
+              <p><span class="mono">Route 2</span> <span class="mono">n = 69</span> · CoxPH <span class="mono">0.500</span> · complete-case FISH subset, clinical only</p>
+              <p><span class="mono">Route 3</span> <span class="mono">n = 69</span> · CoxPH <span class="mono">0.542</span> · complete-case FISH subset, clinical + FISH</p>
+            </div>
+            <div class="bars">
+              <div class="bar-row">
+                <div class="bar-meta"><span>Route 1 · CoxPH</span><strong>0.885</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:88.5%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>Route 2 · CoxPH</span><strong>0.500</strong></div>
+                <div class="bar-track"><div class="bar-fill is-alt" style="width:50%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>Route 3 · CoxPH</span><strong>0.542</strong></div>
+                <div class="bar-track"><div class="bar-fill is-alt" style="width:54.2%"></div></div>
+              </div>
+            </div>
+            <p class="note">MTLR training is unseeded and varies across runs, so those scores are omitted from the headline figures.</p>
+            </div>
+          </div>
         </article>
       </div>
       <p class="filter-empty" id="filter-empty" hidden>No projects in this category.</p>
@@ -182,129 +250,134 @@
 
     <section class="section wrap" id="publications" aria-labelledby="publications-title">
       <div class="section-head">
-        <p class="kicker">03 · Publications</p>
-        <h2 id="publications-title">Peer-reviewed papers</h2>
-        <p class="section-lead">Three journal articles listed on ORCID 0009-0002-3624-9839. Filter by authorship or article type, open the DOI, or copy BibTeX.</p>
+        <h2 id="publications-title"><span class="index">02</span> <span class="slash">/</span> Publications</h2>
       </div>
-      <div class="filter-row" role="toolbar" aria-label="Filter publications">
-        <button class="pill is-active" type="button" data-pub-filter="all" aria-pressed="true">All</button>
-        <button class="pill" type="button" data-pub-filter="first" aria-pressed="false">First Author</button>
-        <button class="pill" type="button" data-pub-filter="coauthor" aria-pressed="false">Co-author</button>
-        <button class="pill" type="button" data-pub-filter="review" aria-pressed="false">Review</button>
-        <button class="pill" type="button" data-pub-filter="article" aria-pressed="false">Research Article</button>
-      </div>
-      <div class="pub-list" id="pub-list">
-        <article class="pub-card" data-authorship="first" data-type="review">
-          <div class="pub-badges">
-            <span class="badge">First Author</span>
-            <span class="badge">Review</span>
-          </div>
+
+      <div class="pub-year">
+        <p class="year">2026</p>
+        <article class="pub">
           <h3>Trends in the Application of Multiomics Based on Machine Learning in the Development of Probiotics</h3>
-          <p class="pub-authors"><strong>Yu Chen</strong>, Zhuqing Xing, Jiachuan Sheng, Xiaoning Liu, Wenke Ding, Xinya Chen</p>
-          <p class="pub-venue"><em>Journal of Agricultural and Food Chemistry</em> (ACS), 74(10), 8070–8084, March 2026</p>
-          <div class="pub-actions">
-            <a href="https://doi.org/10.1021/acs.jafc.5c15387" rel="noopener noreferrer">DOI: 10.1021/acs.jafc.5c15387</a>
-            <button class="btn btn-small" type="button" data-bibtex="jafc-probiotics">Copy BibTeX</button>
-            <span class="copy-status" data-bibtex-status="jafc-probiotics" role="status" aria-live="polite"></span>
-          </div>
-        </article>
-        <article class="pub-card" data-authorship="coauthor" data-type="article">
-          <div class="pub-badges">
-            <span class="badge">Co-author</span>
-            <span class="badge">Research Article</span>
-          </div>
-          <h3>Rapid Detection of Animal-Derived Components in Plant-Based Meat Alternatives Using Recombinase Polymerase Amplification</h3>
-          <p class="pub-authors">Yifei Sun, Han Li, Tianqi Ma, Tingting Xie, Yuqin Ni, <strong>Yu Chen</strong>, Xinya Chen, Wenke Ding, Zhuqing Xing</p>
-          <p class="pub-venue"><em>Foods</em> (MDPI), 14(23), 3992, November 2025</p>
-          <div class="pub-actions">
-            <a href="https://doi.org/10.3390/foods14233992" rel="noopener noreferrer">DOI: 10.3390/foods14233992</a>
-            <a href="https://www.mdpi.com/2304-8158/14/23/3992" rel="noopener noreferrer">MDPI</a>
-            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12692603/" rel="noopener noreferrer">PMC</a>
-            <button class="btn btn-small" type="button" data-bibtex="foods-rpa">Copy BibTeX</button>
-            <span class="copy-status" data-bibtex-status="foods-rpa" role="status" aria-live="polite"></span>
-          </div>
-        </article>
-        <article class="pub-card" data-authorship="first" data-type="article">
-          <div class="pub-badges">
-            <span class="badge">First Author</span>
-            <span class="badge">Research Article</span>
-          </div>
-          <h3>Development of prebiotic steamed buns and their influence on gut microbiota and the glycemic index in simulated digestion</h3>
-          <p class="pub-authors"><strong>Yu Chen</strong>, Qi Guo, Yifei Sun, Yuqin Ni, Tianqi Ma, Tingting Xie, Chao Li, Haijie Li, Zhuqing Xing</p>
-          <p class="pub-venue"><em>LWT</em> (Elsevier), 212, 116978, November 2024</p>
-          <div class="pub-actions">
-            <a href="https://doi.org/10.1016/j.lwt.2024.116978" rel="noopener noreferrer">DOI: 10.1016/j.lwt.2024.116978</a>
-            <button class="btn btn-small" type="button" data-bibtex="lwt-buns">Copy BibTeX</button>
-            <span class="copy-status" data-bibtex-status="lwt-buns" role="status" aria-live="polite"></span>
+          <p class="authors"><strong>Yu Chen</strong>, Zhuqing Xing, Jiachuan Sheng, Xiaoning Liu, Wenke Ding, Xinya Chen</p>
+          <p class="venue"><em>Journal of Agricultural and Food Chemistry</em>, Mar 2026</p>
+          <p class="pub-meta">
+            <span class="authorship">First Author</span>
+            <span class="inline-actions">
+              <a href="https://doi.org/10.1021/acs.jafc.5c15387" rel="noopener noreferrer">[DOI]</a>
+              <button class="text-btn" type="button" data-bibtex="jafc-probiotics" aria-expanded="false" aria-controls="bibtex-jafc-probiotics">[BibTeX]</button>
+            </span>
+          </p>
+          <div class="panel bibtex-panel" id="bibtex-jafc-probiotics">
+            <div class="panel-inner">
+            <div class="bibtex-toolbar">
+              <button class="text-btn" type="button" data-copy-bibtex="jafc-probiotics">Copy</button>
+              <span class="copy-status" data-bibtex-status="jafc-probiotics" role="status" aria-live="polite"></span>
+            </div>
+            <pre><code>@article{chen2026multiomics,
+  author  = {Chen, Yu and Xing, Zhuqing and Sheng, Jiachuan and Liu, Xiaoning and Ding, Wenke and Chen, Xinya},
+  title   = {Trends in the Application of Multiomics Based on Machine Learning in the Development of Probiotics},
+  journal = {Journal of Agricultural and Food Chemistry},
+  year    = {2026},
+  volume  = {74},
+  number  = {10},
+  pages   = {8070--8084},
+  doi     = {10.1021/acs.jafc.5c15387}
+}</code></pre>
+            </div>
           </div>
         </article>
       </div>
-      <p class="filter-empty" id="pub-empty" hidden>No publications match this filter.</p>
+
+      <div class="pub-year">
+        <p class="year">2025</p>
+        <article class="pub">
+          <h3>Rapid Detection of Animal-Derived Components in Plant-Based Meat Alternatives Using Recombinase Polymerase Amplification</h3>
+          <p class="authors">Yifei Sun, Han Li, Tianqi Ma, Tingting Xie, Yuqin Ni, <strong>Yu Chen</strong>, Xinya Chen, Wenke Ding, Zhuqing Xing</p>
+          <p class="venue"><em>Foods</em>, 14(23), 3992, Nov 2025</p>
+          <p class="pub-meta">
+            <span class="inline-actions">
+              <a href="https://doi.org/10.3390/foods14233992" rel="noopener noreferrer">[DOI]</a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12692603/" rel="noopener noreferrer">[PMC]</a>
+              <button class="text-btn" type="button" data-bibtex="foods-rpa" aria-expanded="false" aria-controls="bibtex-foods-rpa">[BibTeX]</button>
+            </span>
+          </p>
+          <div class="panel bibtex-panel" id="bibtex-foods-rpa">
+            <div class="panel-inner">
+            <div class="bibtex-toolbar">
+              <button class="text-btn" type="button" data-copy-bibtex="foods-rpa">Copy</button>
+              <span class="copy-status" data-bibtex-status="foods-rpa" role="status" aria-live="polite"></span>
+            </div>
+            <pre><code>@article{sun2025rpa,
+  author  = {Sun, Yifei and Li, Han and Ma, Tianqi and Xie, Tingting and Ni, Yuqin and Chen, Yu and Chen, Xinya and Ding, Wenke and Xing, Zhuqing},
+  title   = {Rapid Detection of Animal-Derived Components in Plant-Based Meat Alternatives Using Recombinase Polymerase Amplification},
+  journal = {Foods},
+  year    = {2025},
+  volume  = {14},
+  number  = {23},
+  pages   = {3992},
+  doi     = {10.3390/foods14233992}
+}</code></pre>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="pub-year">
+        <p class="year">2024</p>
+        <article class="pub">
+          <h3>Development of prebiotic steamed buns and their influence on gut microbiota and the glycemic index in simulated digestion</h3>
+          <p class="authors"><strong>Yu Chen</strong>, Qi Guo, Yifei Sun, Yuqin Ni, Tianqi Ma, Tingting Xie, Chao Li, Haijie Li, Zhuqing Xing</p>
+          <p class="venue"><em>LWT</em>, 116978, Nov 2024</p>
+          <p class="pub-meta">
+            <span class="authorship">First Author</span>
+            <span class="inline-actions">
+              <a href="https://doi.org/10.1016/j.lwt.2024.116978" rel="noopener noreferrer">[DOI]</a>
+              <button class="text-btn" type="button" data-bibtex="lwt-buns" aria-expanded="false" aria-controls="bibtex-lwt-buns">[BibTeX]</button>
+            </span>
+          </p>
+          <div class="panel bibtex-panel" id="bibtex-lwt-buns">
+            <div class="panel-inner">
+            <div class="bibtex-toolbar">
+              <button class="text-btn" type="button" data-copy-bibtex="lwt-buns">Copy</button>
+              <span class="copy-status" data-bibtex-status="lwt-buns" role="status" aria-live="polite"></span>
+            </div>
+            <pre><code>@article{chen2024buns,
+  author  = {Chen, Yu and Guo, Qi and Sun, Yifei and Ni, Yuqin and Ma, Tianqi and Xie, Tingting and Li, Chao and Li, Haijie and Xing, Zhuqing},
+  title   = {Development of prebiotic steamed buns and their influence on gut microbiota and the glycemic index in simulated digestion},
+  journal = {LWT},
+  year    = {2024},
+  volume  = {212},
+  pages   = {116978},
+  doi     = {10.1016/j.lwt.2024.116978}
+}</code></pre>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+    <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
       <div class="section-head">
-        <p class="kicker">04 · Contact</p>
-        <h2 id="contact-title">Public profiles and email</h2>
-        <p class="section-lead">GitHub, LinkedIn, ORCID, the published PyPI package, and the NUS email are the contact channels listed for this site.</p>
+        <h2 id="contact-title"><span class="index">03</span> <span class="slash">/</span> Contact</h2>
       </div>
-      <div class="contact-grid">
-        <a class="contact-card" href="https://github.com/TLDDODO" rel="noopener noreferrer">
-          <span class="contact-label">GitHub</span>
-          <strong>github.com/TLDDODO</strong>
-        </a>
-        <a class="contact-card" href="https://www.linkedin.com/in/yu-chen-456b77341" rel="noopener noreferrer">
-          <span class="contact-label">LinkedIn</span>
-          <strong>yu-chen-456b77341</strong>
-        </a>
-        <a class="contact-card" href="https://orcid.org/0009-0002-3624-9839" rel="noopener noreferrer">
-          <span class="contact-label">ORCID</span>
-          <strong>0009-0002-3624-9839</strong>
-        </a>
-        <a class="contact-card" href="https://pypi.org/project/interface-adjudicator/" rel="noopener noreferrer">
-          <span class="contact-label">PyPI</span>
-          <strong>interface-adjudicator</strong>
-        </a>
-        <div class="contact-card contact-email">
-          <span class="contact-label">Email</span>
-          <a href="mailto:e1546946@u.nus.edu"><strong>e1546946@u.nus.edu</strong></a>
-          <button class="btn btn-small" id="copy-email" type="button">Copy email</button>
-          <span class="copy-status" id="copy-email-status" role="status" aria-live="polite"></span>
-        </div>
-      </div>
+      <p class="contact-email">
+        <a href="mailto:e1546946@u.nus.edu" data-copy-email>e1546946@u.nus.edu</a>
+      </p>
+      <p class="copy-status" id="contact-email-status" role="status" aria-live="polite"></p>
+      <p class="link-row">
+        <a href="https://github.com/TLDDODO" rel="noopener noreferrer">GitHub</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://www.linkedin.com/in/yu-chen-456b77341" rel="noopener noreferrer">LinkedIn</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://orcid.org/0009-0002-3624-9839" rel="noopener noreferrer">ORCID</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://pypi.org/project/interface-adjudicator/" rel="noopener noreferrer">PyPI</a>
+      </p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>Yu Chen · 陈钰 · MSc Precision Health &amp; Medicine, NUS · 2025–2027</p>
-      <p>
-        <a href="https://github.com/TLDDODO" rel="noopener noreferrer">GitHub</a>
-        ·
-        <a href="https://www.linkedin.com/in/yu-chen-456b77341" rel="noopener noreferrer">LinkedIn</a>
-        ·
-        <a href="https://orcid.org/0009-0002-3624-9839" rel="noopener noreferrer">ORCID</a>
-        ·
-        <a href="https://pypi.org/project/interface-adjudicator/" rel="noopener noreferrer">PyPI</a>
-        ·
-        <a href="mailto:e1546946@u.nus.edu">Email</a>
-      </p>
-      <p class="footer-note">Static site for GitHub Pages. MIT License, 2026 Yu Chen.</p>
-    </div>
+  <footer class="site-footer wrap">
+    <p>Yu Chen · 陈钰</p>
   </footer>
-
-  <div class="modal-root" id="modal-root" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal-panel" tabindex="-1">
-      <div class="modal-toolbar">
-        <p class="modal-kicker" id="modal-kicker"></p>
-        <button class="icon-btn" type="button" data-close-modal aria-label="Close project detail">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>
