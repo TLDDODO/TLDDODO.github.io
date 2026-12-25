@@ -145,6 +145,16 @@ body {
   color: var(--ink);
 }
 
+button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .theme-toggle,
 .text-btn,
 .filter {
