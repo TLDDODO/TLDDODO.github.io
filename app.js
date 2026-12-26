@@ -40,11 +40,10 @@
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch (e) {}
-    var next = theme === "dark" ? "Light" : "Dark";
-    themeToggle.textContent = next;
-    themeToggle.setAttribute("aria-label", "Switch to " + next.toLowerCase() + " mode");
+    var next = theme === "dark" ? "light" : "dark";
+    themeToggle.setAttribute("aria-label", "Switch to " + next + " mode");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0A0A0A" : "#FFFFFF");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0B0C" : "#FFFFFF");
   }
 
   function copyText(text) {
@@ -128,6 +127,7 @@
   });
 
   applyTheme(currentTheme());
+  applyFilter("all");
 
   themeToggle.addEventListener("click", function () {
     applyTheme(currentTheme() === "dark" ? "light" : "dark");
