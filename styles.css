@@ -60,8 +60,8 @@ html[data-theme="dark"] {
   --rule: #23262d;
   --lit: #4b7cf5;
   --md: #f04438;
-  --fat10-base: #9aa0ab;
-  --mad2-base: #565b66;
+  --fat10-base: #c3c8d1;
+  --mad2-base: #7b818d;
   --dot-fish: #f3f4f6;
   --dot-clin: #7d8492;
   --dot-miss: #262931;
@@ -339,6 +339,11 @@ button:focus-visible,
   display: block;
 }
 
+.viewer-canvas,
+.viewer-canvas canvas {
+  touch-action: pan-y;
+}
+
 /* Full-width Evidence Strip */
 .evidence-strip {
   margin-top: 10px;
@@ -577,8 +582,7 @@ button:focus-visible,
 
 /* Sections */
 .section {
-  padding-top: 68px;
-  padding-bottom: 68px;
+  padding-block: 68px;
   border-top: 1px solid var(--rule);
 }
 
@@ -647,6 +651,10 @@ button:focus-visible,
   height: auto;
   display: block;
   overflow: visible;
+}
+
+.flow-svg--mobile {
+  display: none;
 }
 
 .flow-line {
@@ -787,21 +795,26 @@ button:focus-visible,
 
 .icd-panel {
   padding-top: 14px;
+  min-height: 202px;
 }
 
 .icd-meta {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   margin-bottom: 10px;
   font-size: 13.5px;
 }
 
-.icd-query {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  color: var(--ink);
+.icd-quote-inline {
+  display: none;
+}
+
+.icd-empty {
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: var(--ink-soft);
 }
 
 .icd-status {
@@ -1128,6 +1141,38 @@ button:focus-visible,
     height: 290px;
   }
 
+  .flow-svg--desktop {
+    display: none;
+  }
+
+  .flow-svg--mobile {
+    display: block;
+  }
+
+  .flow-svg--mobile .svg-label,
+  .flow-svg--mobile .svg-source,
+  .flow-svg--mobile .svg-advocate,
+  .flow-svg--mobile .svg-judge,
+  .flow-svg--mobile .svg-sub {
+    font-size: 13px;
+  }
+
+  .icd-table .col-quote {
+    display: none;
+  }
+
+  .icd-quote-inline {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  .icd-panel {
+    min-height: 220px;
+  }
+
   .strip-controls {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -1165,8 +1210,7 @@ button:focus-visible,
   }
 
   .section {
-    padding-top: 48px;
-    padding-bottom: 48px;
+    padding-block: 48px;
   }
 
   .section-heading {

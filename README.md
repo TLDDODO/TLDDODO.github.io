@@ -11,9 +11,7 @@ It presents selected open-source projects and peer-reviewed publications:
 - [icd9-mapper](https://github.com/TLDDODO/icd9-mapper)
 - [survival-analysis-dlbcl](https://github.com/TLDDODO/survival-analysis-dlbcl)
 
-Reported runtimes, metrics, and cohort counts are taken from the project repositories. The interface-adjudicator walkthrough is labeled as an illustrative workflow.
-
-The right-hand portrait frame currently holds a monochrome scientific SVG. To use a photograph, replace that SVG in `index.html` with `<img src="assets/avatar.jpg" alt="Yu Chen" width="320" height="400">`.
+Reported runtimes, metrics, and cohort counts are taken from the project repositories.
 
 ## Local preview
 

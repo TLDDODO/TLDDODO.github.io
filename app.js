@@ -19,8 +19,8 @@
     dark: {
       bg: "#0C0C0D",
       outline: "#000000",
-      fat10: "#9AA0AB",
-      mad2: "#565B66",
+      fat10: "#C3C8D1",
+      mad2: "#7B818D",
       lit: "#2457D6",
       md: "#D92D20",
       dim: "#252830",
@@ -60,43 +60,37 @@
     },
   ];
 
-  // Real outputs from TLDDODO/icd9-mapper main (d671d44, MiniLM baseline, threshold 0.92 + CMS 2018 GEMs)
   const ICD_EXAMPLES = [
     {
-      diagnosis: "HYPOTENSION, RENAL FAILURE",
+      diagnosis: "SEPSIS;PNEUMONIA;TELEMETRY",
       status: "high confidence",
-      top3: [
-        { icd9: "4589", title: "Hypotension, unspecified", icd10: "I959" },
-        { icd9: "586", title: "Renal failure, unspecified", icd10: "N19" },
-        { icd9: "4588", title: "Other specified hypotension", icd10: "I9589" },
+      rows: [
+        { quote: '"SEPSIS"', icd9: "995.91", title: "Sepsis", icd10: "A41.9" },
+        { quote: '"PNEUMONIA"', icd9: "486", title: "Pneumonia, organism unspecified", icd10: "J18.9" },
       ],
     },
     {
-      diagnosis: "ACUTE CHOLECYSTITIS",
-      status: "high confidence",
-      top3: [
-        { icd9: "5750", title: "Acute cholecystitis", icd10: "K810" },
-        { icd9: "57512", title: "Acute and chronic cholecystitis", icd10: "K812" },
-        { icd9: "57510", title: "Cholecystitis, unspecified", icd10: "K819" },
+      diagnosis: "PNEUMONIA/HYPOGLCEMIA/SYNCOPE",
+      status: "needs review",
+      rows: [
+        { quote: '"PNEUMONIA"', icd9: "486", title: "Pneumonia, organism unspecified", icd10: "J18.9" },
+        { quote: '"HYPOGLCEMIA"', icd9: "251.2", title: "Hypoglycemia, unspecified", icd10: "E16.2" },
+        { quote: '"SYNCOPE"', icd9: "780.2", title: "Syncope and collapse", icd10: "R55" },
       ],
     },
     {
       diagnosis: "VF ARREST",
-      status: "needs review",
-      top3: [
-        { icd9: "42741", title: "Ventricular fibrillation", icd10: "I4901" },
-        { icd9: "4275", title: "Cardiac arrest", icd10: "I469" },
-        { icd9: "42731", title: "Atrial fibrillation", icd10: "I4891" },
+      status: "high confidence",
+      rows: [
+        { quote: '"VF"', icd9: "427.41", title: "Ventricular fibrillation", icd10: "I49.01" },
+        { quote: '"ARREST"', icd9: "427.5", title: "Cardiac arrest", icd10: "I46.9" },
       ],
     },
     {
-      diagnosis: "UPPER GI BLEED",
+      diagnosis: "UROSEPSIS",
       status: "needs review",
-      top3: [
-        { icd9: "5789", title: "Hemorrhage of gastrointestinal tract, unspecified", icd10: "K922" },
-        { icd9: "53501", title: "Acute gastritis, with hemorrhage", icd10: "K2901" },
-        { icd9: "53021", title: "Ulcer of esophagus with bleeding", icd10: "K2211" },
-      ],
+      rows: [],
+      empty: "No code fits. Sent to a person.",
     },
   ];
 
@@ -122,7 +116,7 @@
       themeToggle.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
     }
     if (viewerPosterImg) {
-      viewerPosterImg.src = next === "dark" ? "assets/hero-protein-dark.png" : "assets/hero-protein-light.png";
+      viewerPosterImg.src = next === "dark" ? "assets/hero-protein-dark.webp" : "assets/hero-protein-light.webp";
     }
     if (typeof updateStripVisuals === "function" && orderedResidues.length) {
       updateStripVisuals(replayStepIndex >= 0 ? REPLAY_STEPS[replayStepIndex].mode : filterMode);
@@ -263,8 +257,10 @@
     const [x, y, z] = viewer.getView();
     viewer.setView([x, y, z, 0, -0.6551, -0.3034, -0.332, 0.6071]);
     viewer.zoomTo();
-    const isMobile = window.innerWidth <= 760;
-    viewer.zoom(isMobile ? 1.2 : 1.4);
+    const w = stageEl.clientWidth, h = stageEl.clientHeight;
+    const zoom = Math.min(1.7, 1.13 * w / h);
+    viewer.zoom(zoom);
+    viewer.translate(0.046 * zoom * h, 0);
     swayLastAngle = 0;
   }
 
@@ -704,6 +700,30 @@
         stageEl.classList.add("is-ready");
       }
 
+      viewerEl.addEventListener("wheel", (e) => {
+        if (!e.ctrlKey && !e.metaKey) e.stopPropagation();
+      }, { capture: true, passive: true });
+      let touchX = null;
+      viewerEl.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) { touchX = null; return; }
+        touchX = e.touches[0].clientX;
+        e.stopPropagation();
+      }, { capture: true, passive: true });
+      viewerEl.addEventListener("touchmove", (e) => {
+        if (touchX === null || e.touches.length !== 1) return;
+        e.stopPropagation();
+        stopSway(true);
+        const x = e.touches[0].clientX;
+        viewer.rotate((x - touchX) * 0.6, "y");
+        touchX = x;
+        viewer.render();
+      }, { capture: true, passive: true });
+      viewerEl.addEventListener("touchend", (e) => {
+        if (touchX === null) return;
+        touchX = null;
+        e.stopPropagation();
+      }, { capture: true, passive: true });
+
       // Stop sway on any user pointer/wheel interaction
       ["pointerdown", "mousedown", "touchstart", "wheel"].forEach((evt) => {
         viewerEl.addEventListener(evt, () => stopSway(true), { passive: true });
@@ -729,11 +749,17 @@
       startSway();
 
       let resizeTimer = null;
+      let lastStageWidth = stageEl ? stageEl.clientWidth : 0;
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           if (viewer) {
             viewer.resize();
+            const nextWidth = stageEl ? stageEl.clientWidth : lastStageWidth;
+            if (nextWidth !== lastStageWidth) {
+              lastStageWidth = nextWidth;
+              setInitialCamera();
+            }
             viewer.render();
           }
         }, 120);
@@ -787,32 +813,37 @@
       const statusClass =
         ex.status === "high confidence" ? "icd-status--high" : "icd-status--review";
 
-      const rows = ex.top3
+      const rows = (ex.rows || [])
         .map(
           (row) => `
           <tr>
+            <td class="code-cell col-quote">${escapeHtml(row.quote)}</td>
             <td class="code-cell">${escapeHtml(row.icd9)}</td>
-            <td>${escapeHtml(row.title)}</td>
+            <td><span class="icd-quote-inline">${escapeHtml(row.quote)}</span>${escapeHtml(row.title)}</td>
             <td class="code-cell">${escapeHtml(row.icd10)}</td>
           </tr>`
         )
         .join("");
 
-      panel.innerHTML = `
-        <div class="icd-meta">
-          <span class="icd-query">${escapeHtml(ex.diagnosis)}</span>
-          <span class="icd-status ${statusClass}">${escapeHtml(ex.status)}</span>
-        </div>
-        <table class="icd-table">
+      const body = ex.empty
+        ? `<p class="icd-empty">${escapeHtml(ex.empty)}</p>`
+        : `<table class="icd-table">
           <thead>
             <tr>
+              <th class="col-quote">From the text</th>
               <th>ICD-9</th>
               <th>Description</th>
               <th>ICD-10-CM</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
-        </table>
+        </table>`;
+
+      panel.innerHTML = `
+        <div class="icd-meta">
+          <span class="icd-status ${statusClass}">${escapeHtml(ex.status)}</span>
+        </div>
+        ${body}
       `;
 
       tabs.forEach((tab, i) => {
