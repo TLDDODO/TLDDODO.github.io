@@ -577,7 +577,8 @@ button:focus-visible,
 
 /* Sections */
 .section {
-  padding: 68px 0;
+  padding-top: 68px;
+  padding-bottom: 68px;
   border-top: 1px solid var(--rule);
 }
 
@@ -1164,7 +1165,8 @@ button:focus-visible,
   }
 
   .section {
-    padding: 48px 0;
+    padding-top: 48px;
+    padding-bottom: 48px;
   }
 
   .section-heading {
