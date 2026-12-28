@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yu Chen — I turn manual data work into AI tools people can check.</title>
-  <meta name="description" content="Yu Chen — MSc in Precision Health and Medicine at NUS. I turn manual data work into AI tools people can check.">
+  <title>Yu Chen | AI agents that show their evidence</title>
+  <meta name="description" content="AI agents for medical coding, protein evidence and health data. 45% to 80% first-choice accuracy, 24.7x faster pipelines, live on PyPI. MSc at NUS.">
   <meta name="theme-color" content="#ffffff" id="theme-color-meta">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tlddodo.github.io/">
-  <meta property="og:title" content="Yu Chen — I turn manual data work into AI tools people can check.">
-  <meta property="og:description" content="MSc in Precision Health and Medicine at NUS. I turn manual data work into AI tools people can check.">
+  <meta property="og:title" content="Yu Chen | AI agents that show their evidence">
+  <meta property="og:description" content="AI agents for medical coding, protein evidence and health data. 45% to 80% first-choice accuracy, 24.7x faster pipelines, live on PyPI. MSc at NUS.">
   <meta property="og:image" content="https://tlddodo.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yu Chen — I turn manual data work into AI tools people can check.">
+  <meta property="og:image:alt" content="Yu Chen | AI agents that show their evidence">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yu Chen — I turn manual data work into AI tools people can check.">
-  <meta name="twitter:description" content="MSc in Precision Health and Medicine at NUS. I turn manual data work into AI tools people can check.">
+  <meta name="twitter:title" content="Yu Chen | AI agents that show their evidence">
+  <meta name="twitter:description" content="AI agents for medical coding, protein evidence and health data. 45% to 80% first-choice accuracy, 24.7x faster pipelines, live on PyPI. MSc at NUS.">
   <meta name="twitter:image" content="https://tlddodo.github.io/assets/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -55,10 +55,28 @@
             </div>
           </div>
 
-          <h1 id="hero-heading">I turn manual data work into AI tools people can check.</h1>
+          <h1 id="hero-heading">I turn manual data work into AI agents that show their evidence.</h1>
 
-          <p class="hero-lead">They show where each answer came from, and say so when they are not sure. The one shown here checks where two proteins bind. It reads PubMed, UniProt, PDBe and a simulation, and reports when they disagree.</p>
-          <p class="hero-lead">I came to AI from food science and nutrition. I like working between the people who own the data and the people who build the tools.</p>
+          <p class="hero-lead">The one shown here works out where two proteins bind. One side argues from the papers, one from the 3D structure, and a judge calls out the conflict. It is live on PyPI and the official MCP Registry.</p>
+
+          <div class="hero-metrics" aria-label="Selected results">
+            <div class="hero-metric">
+              <div class="hero-metric-value">80%</div>
+              <p class="hero-metric-caption">first-choice accuracy on medical coding, up from 45%</p>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-value">24.7&times;</div>
+              <p class="hero-metric-caption">faster RNA-seq run, 5.8 hours to 14 minutes</p>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-value">700+</div>
+              <p class="hero-metric-caption">automated tests on my published AI agent</p>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-value">2</div>
+              <p class="hero-metric-caption">first-author papers in Q1 journals</p>
+            </div>
+          </div>
 
           <ul class="hero-links" aria-label="Profiles and contact">
             <li><a href="mailto:e1546946@u.nus.edu">Email</a></li>
@@ -135,13 +153,15 @@
         <article class="project-row">
           <div class="project-copy">
             <h3>AI Medical Coding Assistant</h3>
-            <p>Turns free-text admission diagnoses into ICD-9 and ICD-10-CM codes. An LLM picks from retrieved candidates, quotes the words it used, and sends unsure cases to a person.</p>
+            <p>Reads messy hospital admission diagnoses and returns ICD-9 and ICD-10-CM codes. Every code comes with the words behind it, and unsure cases go to a person.</p>
             <p class="project-links">
               <a href="https://github.com/TLDDODO/icd9-mapper" target="_blank" rel="noopener noreferrer">GitHub</a>
             </p>
           </div>
           <div class="project-visual">
             <div class="icd-demo" id="icd-demo">
+              <div class="speedup-number">45% &rarr; 80%</div>
+              <p class="speedup-caption">first-choice accuracy on 95 admission diagnoses, before and after the LLM (LLM-judged)</p>
               <div class="icd-tabs" role="tablist" aria-label="Real admission diagnosis examples">
                 <button type="button" class="icd-tab is-active" role="tab" aria-selected="true" data-icd-index="0">SEPSIS;PNEUMONIA;TELEMETRY</button>
                 <button type="button" class="icd-tab" role="tab" aria-selected="false" data-icd-index="1">PNEUMONIA/HYPOGLCEMIA/SYNCOPE</button>
@@ -149,7 +169,6 @@
                 <button type="button" class="icd-tab" role="tab" aria-selected="false" data-icd-index="3">UROSEPSIS</button>
               </div>
               <div class="icd-panel" id="icd-panel" role="tabpanel"></div>
-              <p class="visual-footnote">First code correct for 80% of 95 admission diagnoses, up from 45% without the LLM (LLM-judged).</p>
             </div>
           </div>
         </article>
@@ -158,7 +177,7 @@
         <article class="project-row">
           <div class="project-copy">
             <h3>RNA-seq Pipeline on the NUS Cluster</h3>
-            <p>A six-sample workflow that went from 5.8 hours on one thread to 14 minutes on 48 cores with Nextflow.</p>
+            <p>Cut a six-sample run from 5.8 hours to 14 minutes, with Nextflow on 48 cores.</p>
             <p class="project-links">
               <a href="https://github.com/TLDDODO/rnaseq-hpc-benchmark" target="_blank" rel="noopener noreferrer">GitHub</a>
             </p>
@@ -195,7 +214,7 @@
         <article class="project-row">
           <div class="project-copy">
             <h3>Interface Adjudicator</h3>
-            <p>An LLM agent that finds where two proteins bind and reports a conflict when the evidence disagrees. A literature advocate and a structure advocate argue the case, then a judge weighs both. Published on PyPI as an MCP server.</p>
+            <p>Two AI advocates argue over where two proteins bind, and a judge calls out the conflict. The agent loop is written from scratch, with no agent framework. I planted 7 errors in its data and it caught 6. Live on PyPI and the official MCP Registry.</p>
             <p class="project-links">
               <a href="https://github.com/TLDDODO/interface-adjudicator" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href="https://pypi.org/project/interface-adjudicator/" target="_blank" rel="noopener noreferrer">PyPI</a>
@@ -383,7 +402,7 @@
 
     <section class="section section--contact container" id="contact" aria-labelledby="contact-heading">
       <h2 class="section-heading" id="contact-heading">Contact</h2>
-      <p class="contact-lead">For research, collaboration or work, email is the best way to reach me.</p>
+      <p class="contact-lead">Hiring for AI, data or digital transformation in Singapore? I can start in mid-January 2027.</p>
       <p class="contact-links">
         <a href="mailto:e1546946@u.nus.edu">e1546946@u.nus.edu</a>
       </p>
