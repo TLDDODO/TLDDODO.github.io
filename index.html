@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Yu Chen (陈钰) — MSc in Precision Health &amp; Medicine, National University of Singapore. Biomedical AI agents, real-world clinical data, clinical NLP, and reproducible bioinformatics pipelines.">
+  <meta name="description" content="Yu Chen (陈钰) — MSc in Precision Health &amp; Medicine, National University of Singapore. I build AI agents that check biomedical evidence.">
   <meta name="author" content="Yu Chen">
   <meta name="theme-color" content="#FFFFFF">
   <title>Yu Chen</title>
@@ -51,11 +51,14 @@
     <section class="hero wrap" id="about" aria-labelledby="hero-name">
       <div class="hero-grid">
         <div class="hero-copyblock">
-          <h1 id="hero-name">Yu Chen <span class="hero-zh">陈钰</span></h1>
+          <div class="hero-identity">
+            <img class="hero-avatar" src="assets/avatar.jpg" alt="Yu Chen" width="96" height="96">
+            <h1 id="hero-name">Yu Chen <span class="hero-zh">陈钰</span></h1>
+          </div>
           <p class="hero-affil">MSc in Precision Health &amp; Medicine · National University of Singapore (NUS)</p>
-          <p class="hero-bio">I work on biomedical AI agents that ground scientific claims in structured evidence rather than unconstrained generation. The current focus is protein–protein binding interface adjudication: an LLM agent with an MCP server that retrieves UniProt, PDB, and PubMed records and reports conflicts explicitly when those sources disagree.</p>
-          <p class="hero-bio">A second line of work uses real-world clinical data, including ICD-9 chapter mapping with clinical NLP and human-in-the-loop review on the MIMIC-III Demo, and DLBCL survival modeling under substantial FISH missingness. I also build reproducible bulk RNA-seq pipelines and benchmark them on NUS HPC.</p>
-          <p class="interests"><span class="interests-label">Research Interests</span> Biomedical AI Agents · Real-World Clinical Data · Clinical NLP · Bioinformatics Pipelines</p>
+          <p class="hero-lead">I build AI agents that check biomedical evidence.</p>
+          <p class="hero-bio">My work focuses on evidence-grounded LLM agents and MCP tools that cross-check structural biology and literature databases, reporting conflicts explicitly when sources disagree.</p>
+          <p class="hero-bio">I also work with real-world clinical data—clinical NLP on MIMIC-III and survival modeling under high missingness—and benchmark reproducible Nextflow bioinformatics pipelines on NUS HPC.</p>
           <ul class="profile-links" aria-label="Public profiles">
             <li>
               <a href="mailto:e1546946@u.nus.edu" data-copy-email>
@@ -91,52 +94,92 @@
           <p class="copy-status" id="hero-email-status" role="status" aria-live="polite"></p>
         </div>
 
-        <figure class="portrait">
-          <!--
-            Portrait swap (one-line change):
-            Replace the <svg class="portrait-art">...</svg> block with:
-            <img src="assets/avatar.jpg" alt="Yu Chen" width="320" height="400">
-          -->
-          <svg class="portrait-art" viewBox="0 0 320 400" role="img" aria-label="Monochrome scientific graphic of a protein-interface graph and survival curve">
-            <rect class="fig-bg" width="320" height="400"/>
-            <g class="fig-grid" stroke-width="0.6">
-              <path d="M28 36h264M28 68h264M28 100h264M28 132h264M28 164h264M28 196h264M28 228h264M28 260h264M28 292h264M28 324h264"/>
-              <path d="M28 36v288M60 36v288M92 36v288M124 36v288M156 36v288M188 36v288M220 36v288M252 36v288M284 36v288"/>
-            </g>
-            <g class="fig-ink" fill="none" stroke-width="1.2">
-              <circle cx="92" cy="118" r="16"/>
-              <circle cx="148" cy="86" r="13"/>
-              <circle cx="206" cy="124" r="18"/>
-              <circle cx="118" cy="168" r="11"/>
-              <circle cx="176" cy="176" r="14"/>
-              <circle cx="232" cy="168" r="10"/>
-              <path d="M106 110 136 94M160 94 190 114M104 130 116 158M160 98 170 162M198 140 180 166M188 176 222 170M128 172 162 176"/>
-            </g>
-            <g class="fig-node">
-              <circle cx="92" cy="118" r="4.2"/>
-              <circle cx="148" cy="86" r="3.6"/>
-              <circle cx="206" cy="124" r="4.6"/>
-              <circle cx="118" cy="168" r="3.2"/>
-              <circle cx="176" cy="176" r="3.8"/>
-              <circle cx="232" cy="168" r="3"/>
-            </g>
-            <g class="fig-muted-fill">
-              <text x="78" y="104" class="fig-label">A12</text>
-              <text x="140" y="70" class="fig-label">B07</text>
-              <text x="214" y="108" class="fig-label">C44</text>
-            </g>
-            <g class="fig-axis" fill="none" stroke-width="1">
-              <path d="M48 248v96h232"/>
-              <path d="M48 344h6M48 320h6M48 296h6M48 272h6M48 248h6"/>
-              <path d="M48 344v-6M96 344v-6M144 344v-6M192 344v-6M240 344v-6M280 344v-6"/>
-            </g>
-            <path class="fig-curve" d="M48 256c28 2 46 10 70 28 22 16 40 22 68 30 26 8 52 14 94 18" fill="none" stroke-width="1.6"/>
-            <path class="fig-curve-alt" d="M48 262c24 8 44 22 68 40 20 16 46 26 78 32 28 6 56 8 86 8" fill="none" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <text class="fig-caption" x="48" y="368">interface graph · survival</text>
-            <text class="fig-caption" x="214" y="368">t (months)</text>
-          </svg>
-          <figcaption>NUS · Singapore</figcaption>
-        </figure>
+        <section class="protein-card" id="protein-card" aria-label="Interactive FAT10-MAD2 3D protein complex viewer">
+          <div class="protein-head">
+            <div class="protein-title-group">
+              <span class="protein-title">FAT10–MAD2 Complex</span>
+              <span class="protein-meta">370 aa · O15205 / Q13257</span>
+            </div>
+            <div class="viewer-tools" role="group" aria-label="3D viewer zoom controls">
+              <button class="tool-btn" type="button" id="viewer-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+              <button class="tool-btn" type="button" id="viewer-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+              <button class="tool-btn tool-btn-text" type="button" id="viewer-reset" aria-label="Reset camera view" title="Reset view">Reset</button>
+            </div>
+          </div>
+
+          <div class="protein-toolbar">
+            <div class="mode-group" role="group" aria-label="Highlight mode">
+              <button class="mode-btn" type="button" data-view-mode="literature" aria-pressed="false">
+                <span class="dot dot-lit" aria-hidden="true"></span>Literature (6–81)
+              </button>
+              <button class="mode-btn" type="button" data-view-mode="md" aria-pressed="false">
+                <span class="dot dot-md" aria-hidden="true"></span>MD Contacts
+              </button>
+              <button class="mode-btn is-active" type="button" data-view-mode="both" aria-pressed="true">Both</button>
+            </div>
+            <button class="replay-btn" type="button" id="replay-btn" aria-pressed="false">
+              <svg class="replay-icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2.2v7.6L9.8 6 3 2.2z" fill="currentColor"/></svg>
+              <svg class="replay-icon-stop" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" fill="currentColor"/></svg>
+              <span id="replay-btn-label">Replay agent run</span>
+            </button>
+          </div>
+
+          <div class="viewer-stage" id="viewer-stage">
+            <div class="viewer-canvas" id="protein-viewport" aria-label="Interactive 3D ribbon view of FAT10 and MAD2"></div>
+            <div class="viewer-loading" id="viewer-loading">
+              <span class="loading-spinner" aria-hidden="true"></span>
+              <span>Loading 3D structure…</span>
+            </div>
+            <div class="viewer-legend" aria-hidden="true">
+              <span><i class="dot dot-lit"></i>Lit 6–81</span>
+              <span><i class="dot dot-md"></i>MD 100 ns</span>
+              <span><i class="dot dot-other"></i>Other</span>
+            </div>
+            <div class="viewer-hint" id="viewer-hint">Drag to rotate · Click residue to inspect</div>
+          </div>
+
+          <div class="replay-bar" id="replay-bar" hidden aria-live="polite">
+            <div class="replay-bar-top">
+              <span class="replay-step-title" id="replay-step-title">1/6 · search_literature</span>
+              <div class="replay-dots" role="tablist" aria-label="Agent replay steps">
+                <button type="button" class="replay-dot" data-replay-step="0" aria-label="Step 1">1</button>
+                <button type="button" class="replay-dot" data-replay-step="1" aria-label="Step 2">2</button>
+                <button type="button" class="replay-dot" data-replay-step="2" aria-label="Step 3">3</button>
+                <button type="button" class="replay-dot" data-replay-step="3" aria-label="Step 4">4</button>
+                <button type="button" class="replay-dot" data-replay-step="4" aria-label="Step 5">5</button>
+                <button type="button" class="replay-dot" data-replay-step="5" aria-label="Step 6">6</button>
+              </div>
+            </div>
+            <p class="replay-step-desc" id="replay-step-desc"></p>
+          </div>
+
+          <div class="residue-inspector" id="residue-inspector" aria-live="polite">
+            <p class="inspector-placeholder">Click any residue in 3D or on the sequence tracks below to inspect MD contact occupancy and opposite-protein neighbors.</p>
+          </div>
+
+          <div class="seq-panel" id="seq-panel" aria-label="FAT10 and MAD2 sequence tracks">
+            <div class="seq-row">
+              <div class="seq-head">
+                <span class="seq-name">FAT10</span>
+                <span class="seq-range">1–165</span>
+              </div>
+              <div class="seq-track" id="seq-fat10" role="group" aria-label="FAT10 residues 1 to 165"></div>
+              <div class="seq-ticks" aria-hidden="true">
+                <span>1</span><span>40</span><span>81</span><span>120</span><span>165</span>
+              </div>
+            </div>
+            <div class="seq-row">
+              <div class="seq-head">
+                <span class="seq-name">MAD2</span>
+                <span class="seq-range">166–370</span>
+              </div>
+              <div class="seq-track" id="seq-mad2" role="group" aria-label="MAD2 residues 166 to 370"></div>
+              <div class="seq-ticks" aria-hidden="true">
+                <span>166</span><span>220</span><span>270</span><span>320</span><span>370</span>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -181,7 +224,7 @@
           <div class="project-body">
             <h3>Evidence-Grounded Protein–Protein Binding Interface Adjudicator</h3>
             <p class="repo-slug">interface-adjudicator</p>
-            <p class="project-summary">LLM agent + MCP server for evidence-grounded protein–protein binding interface adjudication with explicit conflict reporting.</p>
+            <p class="project-summary">An AI agent that checks where two proteins bind across public databases and tells you plainly when the sources disagree.</p>
             <p class="btn-row">
               <a class="btn" href="https://github.com/TLDDODO/interface-adjudicator" rel="noopener noreferrer">Code</a>
               <a class="btn" href="https://pypi.org/project/interface-adjudicator/" rel="noopener noreferrer">PyPI</a>
@@ -190,22 +233,13 @@
             <div class="panel" id="details-interface-adjudicator">
               <div class="panel-inner">
                 <p class="meta-line">Python · MCP · ReAct · PubMed · UniProt · PDB</p>
-                <p>The agent retrieves structured evidence for a protein pair, compares interface claims across sources, and returns an adjudication with provenance. When PDB, UniProt, and PubMed disagree, the system reports the conflict rather than inventing a single interface call.</p>
+                <p>Retrieves structured evidence from UniProt, PDBe, and PubMed, validates MD contact residues against sequence coordinates, runs an adversarial debate between structural and literature advocates, and reports conflicts with explicit provenance.</p>
+                <p class="meta-line">FAT10–MAD2 live run: <span class="mono">15/15</span> MD residues matched UniProt <span class="mono">O15205</span>; <span class="mono">6</span> persistent contacts (<span class="mono">C160–G165</span>) contradict literature <span class="mono">6–81</span>; confidence <span class="mono">0.3</span> · <span class="mono">22.1 s</span> · <span class="mono">$0.0021</span> · <span class="mono">5</span> model calls · <span class="mono">2</span> DBs · <span class="mono">4</span> API calls · <span class="mono">32</span> records.</p>
                 <div class="install-row">
                   <code id="install-cmd">pip install interface-adjudicator</code>
                   <button class="btn" type="button" id="copy-install">Copy</button>
+                  <button class="btn" type="button" id="jump-replay">Replay in 3D ↑</button>
                   <span class="copy-status" id="copy-install-status" role="status" aria-live="polite"></span>
-                </div>
-                <p class="illust-label">Illustrative workflow</p>
-                <div class="text-toggle" role="group" aria-label="Adjudication scenario">
-                  <button class="is-active" type="button" data-scenario="convergent" aria-pressed="true">Convergent evidence</button>
-                  <button type="button" data-scenario="conflicting" aria-pressed="false">Conflicting evidence</button>
-                </div>
-                <div class="walkthrough" id="adjudication-walkthrough">
-                  <p><span class="mono">PDB</span> A complex structure is present and consistent with the other sources.</p>
-                  <p><span class="mono">UniProt</span> Binding annotations align with the structural call.</p>
-                  <p><span class="mono">PubMed</span> Citations support the same interface interpretation.</p>
-                  <p class="outcome">Grounded call. PDB, UniProt, and PubMed align, so the agent returns a binding-interface statement with explicit provenance.</p>
                 </div>
               </div>
             </div>
@@ -232,7 +266,7 @@
           <div class="project-body">
             <h3>High-Throughput Bulk RNA-seq Pipeline on NUS HPC</h3>
             <p class="repo-slug">rnaseq-hpc-benchmark</p>
-            <p class="project-summary">Bulk RNA-seq pipeline on NUS HPC achieving <span class="mono">24.7×</span> speedup (<span class="mono">20,796 s</span> serial L1 → <span class="mono">843 s</span> Nextflow 48-core, 3-run mean).</p>
+            <p class="project-summary">A reproducible Nextflow bulk RNA-seq pipeline parallelized on NUS HPC to turn multi-hour serial runs into minutes.</p>
             <p class="btn-row">
               <a class="btn" href="https://github.com/TLDDODO/rnaseq-hpc-benchmark" rel="noopener noreferrer">Code</a>
               <button class="btn" type="button" data-details="rnaseq-hpc-benchmark" aria-expanded="false" aria-controls="details-rnaseq-hpc-benchmark">Details</button>
@@ -289,14 +323,14 @@
           <div class="project-body">
             <h3>Human-in-the-Loop Clinical ICD-9 Chapter Mapping</h3>
             <p class="repo-slug">icd9-mapper</p>
-            <p class="project-summary">NLP embedding + human-in-the-loop ICD-9 chapter mapping on MIMIC-III Demo v1.4 (<span class="mono">14,567</span> codes; <span class="mono">1,761</span> records / <span class="mono">100</span> subjects / <span class="mono">129</span> admissions; <span class="mono">11,653</span> train / <span class="mono">2,914</span> test). MiniLM Top-1 <span class="mono">0.4423</span>, Top-3 <span class="mono">0.6935</span>, Macro-F1 <span class="mono">0.4119</span>; ClinicalBERT Top-1 <span class="mono">0.4348</span>, Top-3 <span class="mono">0.6496</span>, Macro-F1 <span class="mono">0.3926</span>.</p>
+            <p class="project-summary">A clinical NLP tool that matches free-text hospital diagnoses to ICD-9 chapters with human review for uncertain cases.</p>
             <p class="btn-row">
               <a class="btn" href="https://github.com/TLDDODO/icd9-mapper" rel="noopener noreferrer">Code</a>
               <button class="btn" type="button" data-details="icd9-mapper" aria-expanded="false" aria-controls="details-icd9-mapper">Details</button>
             </p>
             <div class="panel" id="details-icd9-mapper">
               <div class="panel-inner">
-                <p class="meta-line">Held-out metrics on <span class="mono">2,914</span> test titles.</p>
+                <p class="meta-line">MIMIC-III Demo v1.4 (<span class="mono">14,567</span> codes; <span class="mono">1,761</span> records / <span class="mono">100</span> subjects / <span class="mono">129</span> admissions; <span class="mono">11,653</span> train / <span class="mono">2,914</span> test).</p>
                 <div class="table-wrap">
                   <table>
                     <thead>
@@ -378,14 +412,14 @@
           <div class="project-body">
             <h3>DLBCL Survival Modeling Under Real-World Missingness</h3>
             <p class="repo-slug">survival-analysis-dlbcl</p>
-            <p class="project-summary">CoxPH &amp; MTLR survival modeling on cBioPortal <span class="mono">dlbcl_duke_2017</span> (<span class="mono">1,001</span> patients; FISH observed <span class="mono">125/1,001</span>, <span class="mono">87.5%</span> missing). CoxPH C-index Route 1 (<span class="mono">n=505</span>) <span class="mono">0.885</span>, Route 2 (<span class="mono">n=69</span>) <span class="mono">0.500</span>, Route 3 (<span class="mono">n=69</span>) <span class="mono">0.542</span>.</p>
+            <p class="project-summary">A clinical survival modeling benchmark that measures how severe lab-test missingness affects lymphoma prognosis.</p>
             <p class="btn-row">
               <a class="btn" href="https://github.com/TLDDODO/survival-analysis-dlbcl" rel="noopener noreferrer">Code</a>
               <button class="btn" type="button" data-details="survival-analysis-dlbcl" aria-expanded="false" aria-controls="details-survival-analysis-dlbcl">Details</button>
             </p>
             <div class="panel" id="details-survival-analysis-dlbcl">
               <div class="panel-inner">
-                <p class="meta-line">CoxPH test C-index on complete-case routes. FISH cytogenetics observed in <span class="mono">125 / 1,001</span> patients.</p>
+                <p class="meta-line">cBioPortal <span class="mono">dlbcl_duke_2017</span> (<span class="mono">1,001</span> patients; FISH observed in <span class="mono">125 / 1,001</span>, <span class="mono">87.5%</span> missing). CoxPH test C-index on complete-case routes:</p>
                 <div class="route-list">
                   <p><span class="mono">Route 1</span> <span class="mono">n = 505</span> · CoxPH <span class="mono">0.885</span> · complete-case clinical</p>
                   <p><span class="mono">Route 2</span> <span class="mono">n = 69</span> · CoxPH <span class="mono">0.500</span> · complete-case FISH subset, clinical only</p>
@@ -414,18 +448,23 @@
       <p class="filter-empty" id="filter-empty" hidden>No projects in this category.</p>
     </section>
 
+    <!-- EXPERIENCE_SECTION_ANCHOR -->
+
     <section class="section wrap" id="publications" aria-labelledby="publications-title">
       <div class="section-head">
         <h2 id="publications-title">Publications</h2>
       </div>
 
-      <article class="pub">
-        <div class="venue-badge" aria-hidden="true">
-          <span class="venue-name">JAFC</span>
-          <span class="venue-year">2026</span>
-        </div>
+      <article class="pub pub-illustrated">
+        <figure class="pub-figure">
+          <a href="https://doi.org/10.1021/acs.jafc.5c15387" target="_blank" rel="noopener noreferrer">
+            <img src="assets/pub-jafc-2026.png" alt="Visual abstract showing probiotic multi-omics integrated by machine learning for probiotic selection, functional prediction, metabolic activity prediction, and effectiveness optimization" width="520" height="432" loading="lazy" decoding="async">
+          </a>
+          <figcaption>J. Agric. Food Chem. (2026)</figcaption>
+        </figure>
         <div class="pub-body">
           <h3>Trends in the Application of Multiomics Based on Machine Learning in the Development of Probiotics</h3>
+          <p class="pub-summary">This review examines how machine learning combines different types of biological data to help develop probiotics, finding that it makes the process more systematic but still requires experimental validation.</p>
           <p class="authors"><strong>Yu Chen</strong>, Zhuqing Xing, Jiachuan Sheng, Xiaoning Liu, Wenke Ding, Xinya Chen</p>
           <p class="venue"><em>Journal of Agricultural and Food Chemistry</em>, Mar 2026</p>
           <p class="pub-meta">
@@ -456,13 +495,16 @@
         </div>
       </article>
 
-      <article class="pub">
-        <div class="venue-badge" aria-hidden="true">
-          <span class="venue-name">Foods</span>
-          <span class="venue-year">2025</span>
-        </div>
+      <article class="pub pub-illustrated">
+        <figure class="pub-figure">
+          <a href="https://doi.org/10.3390/foods14233992" target="_blank" rel="noopener noreferrer">
+            <img src="assets/pub-foods-2025.jpg" alt="Graphical abstract showing the workflow for detecting animal-derived components in plant-based meat" width="1600" height="900" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Foods (2025)</figcaption>
+        </figure>
         <div class="pub-body">
           <h3>Rapid Detection of Animal-Derived Components in Plant-Based Meat Alternatives Using Recombinase Polymerase Amplification</h3>
+          <p class="pub-summary">The authors developed a rapid DNA test for detecting pork, chicken, duck, and beef in plant-based meat, which amplifies DNA in 25 minutes and can detect beef at levels as low as 0.0514%.</p>
           <p class="authors">Yifei Sun, Han Li, Tianqi Ma, Tingting Xie, Yuqin Ni, <strong>Yu Chen</strong>, Xinya Chen, Wenke Ding, Zhuqing Xing</p>
           <p class="venue"><em>Foods</em>, 14(23), 3992, Nov 2025</p>
           <p class="pub-meta">
@@ -493,13 +535,16 @@
         </div>
       </article>
 
-      <article class="pub">
-        <div class="venue-badge" aria-hidden="true">
-          <span class="venue-name">LWT</span>
-          <span class="venue-year">2024</span>
-        </div>
+      <article class="pub pub-illustrated">
+        <figure class="pub-figure">
+          <a href="https://doi.org/10.1016/j.lwt.2024.116978" target="_blank" rel="noopener noreferrer">
+            <img src="assets/pub-lwt-2024.jpg" alt="Figure 5 showing starch hydrolysis during digestion of different steamed buns" width="1681" height="1320" loading="lazy" decoding="async">
+          </a>
+          <figcaption>LWT (2024)</figcaption>
+        </figure>
         <div class="pub-body">
           <h3>Development of prebiotic steamed buns and their influence on gut microbiota and the glycemic index in simulated digestion</h3>
+          <p class="pub-summary">The authors added purple potato anthocyanins and Longjing tea powder to steamed buns and found that the buns increased beneficial gut bacteria and lowered the estimated glycemic index in simulated digestion.</p>
           <p class="authors"><strong>Yu Chen</strong>, Qi Guo, Yifei Sun, Yuqin Ni, Tianqi Ma, Tingting Xie, Chao Li, Haijie Li, Zhuqing Xing</p>
           <p class="venue"><em>LWT</em>, 116978, Nov 2024</p>
           <p class="pub-meta">
@@ -539,12 +584,6 @@
         <a href="mailto:e1546946@u.nus.edu" data-copy-email>e1546946@u.nus.edu</a>
       </p>
       <p class="copy-status" id="contact-email-status" role="status" aria-live="polite"></p>
-      <ul class="profile-links" aria-label="Public profiles">
-        <li><a href="https://github.com/TLDDODO" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/yu-chen-456b77341" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://orcid.org/0009-0002-3624-9839" rel="noopener noreferrer">ORCID</a></li>
-        <li><a href="https://pypi.org/project/interface-adjudicator/" rel="noopener noreferrer">PyPI</a></li>
-      </ul>
     </section>
   </main>
 
