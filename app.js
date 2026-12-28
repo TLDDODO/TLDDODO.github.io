@@ -833,7 +833,7 @@
               <th class="col-quote">From the text</th>
               <th>ICD-9</th>
               <th>Description</th>
-              <th>ICD-10-CM</th>
+              <th class="col-icd10">ICD-10-CM</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>

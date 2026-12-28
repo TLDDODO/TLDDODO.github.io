@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yu Chen — Biomedical AI &amp; Precision Health</title>
-  <meta name="description" content="Yu Chen — MSc in Precision Health and Medicine at NUS. Building AI agents that check biomedical evidence, clinical coding tools, survival models, and RNA-seq pipelines.">
+  <title>Yu Chen — I turn manual data work into AI tools people can check.</title>
+  <meta name="description" content="Yu Chen — MSc in Precision Health and Medicine at NUS. I turn manual data work into AI tools people can check.">
   <meta name="theme-color" content="#ffffff" id="theme-color-meta">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tlddodo.github.io/">
-  <meta property="og:title" content="Yu Chen — I build AI agents that check biomedical evidence.">
-  <meta property="og:description" content="MSc in Precision Health and Medicine at NUS. AI agents for protein binding evidence, clinical coding, lymphoma survival analysis, and HPC RNA-seq pipelines.">
+  <meta property="og:title" content="Yu Chen — I turn manual data work into AI tools people can check.">
+  <meta property="og:description" content="MSc in Precision Health and Medicine at NUS. I turn manual data work into AI tools people can check.">
   <meta property="og:image" content="https://tlddodo.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yu Chen — Biomedical AI &amp; Precision Health homepage preview">
+  <meta property="og:image:alt" content="Yu Chen — I turn manual data work into AI tools people can check.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yu Chen — I build AI agents that check biomedical evidence.">
-  <meta name="twitter:description" content="MSc in Precision Health and Medicine at NUS. AI agents for protein binding evidence, clinical coding, lymphoma survival analysis, and HPC RNA-seq pipelines.">
+  <meta name="twitter:title" content="Yu Chen — I turn manual data work into AI tools people can check.">
+  <meta name="twitter:description" content="MSc in Precision Health and Medicine at NUS. I turn manual data work into AI tools people can check.">
   <meta name="twitter:image" content="https://tlddodo.github.io/assets/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -55,10 +55,10 @@
             </div>
           </div>
 
-          <h1 id="hero-heading">I build AI agents that check biomedical evidence.</h1>
+          <h1 id="hero-heading">I turn manual data work into AI tools people can check.</h1>
 
-          <p class="hero-lead">My main project, interface-adjudicator, asks where two proteins bind. It checks PubMed, UniProt, PDBe and molecular dynamics, and says so when they disagree.</p>
-          <p class="hero-lead">I also work on clinical coding, survival analysis and RNA-seq pipelines. I came to AI from food science and nutrition.</p>
+          <p class="hero-lead">They show where each answer came from, and say so when they are not sure. The one shown here checks where two proteins bind. It reads PubMed, UniProt, PDBe and a simulation, and reports when they disagree.</p>
+          <p class="hero-lead">I came to AI from food science and nutrition. I like working between the people who own the data and the people who build the tools.</p>
 
           <ul class="hero-links" aria-label="Profiles and contact">
             <li><a href="mailto:e1546946@u.nus.edu">Email</a></li>
@@ -131,7 +131,67 @@
       <h2 class="section-heading" id="projects-heading">Projects</h2>
 
       <div class="project-list">
-        <!-- Project 1: Interface Adjudicator -->
+        <!-- Project 1: AI Medical Coding Assistant -->
+        <article class="project-row">
+          <div class="project-copy">
+            <h3>AI Medical Coding Assistant</h3>
+            <p>Turns free-text admission diagnoses into ICD-9 and ICD-10-CM codes. An LLM picks from retrieved candidates, quotes the words it used, and sends unsure cases to a person.</p>
+            <p class="project-links">
+              <a href="https://github.com/TLDDODO/icd9-mapper" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+          </div>
+          <div class="project-visual">
+            <div class="icd-demo" id="icd-demo">
+              <div class="icd-tabs" role="tablist" aria-label="Real admission diagnosis examples">
+                <button type="button" class="icd-tab is-active" role="tab" aria-selected="true" data-icd-index="0">SEPSIS;PNEUMONIA;TELEMETRY</button>
+                <button type="button" class="icd-tab" role="tab" aria-selected="false" data-icd-index="1">PNEUMONIA/HYPOGLCEMIA/SYNCOPE</button>
+                <button type="button" class="icd-tab" role="tab" aria-selected="false" data-icd-index="2">VF ARREST</button>
+                <button type="button" class="icd-tab" role="tab" aria-selected="false" data-icd-index="3">UROSEPSIS</button>
+              </div>
+              <div class="icd-panel" id="icd-panel" role="tabpanel"></div>
+              <p class="visual-footnote">First code correct for 80% of 95 admission diagnoses, up from 45% without the LLM (LLM-judged).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: RNA-seq Pipeline on the NUS Cluster -->
+        <article class="project-row">
+          <div class="project-copy">
+            <h3>RNA-seq Pipeline on the NUS Cluster</h3>
+            <p>A six-sample workflow that went from 5.8 hours on one thread to 14 minutes on 48 cores with Nextflow.</p>
+            <p class="project-links">
+              <a href="https://github.com/TLDDODO/rnaseq-hpc-benchmark" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+          </div>
+          <div class="project-visual">
+            <div class="rnaseq-visual" id="rnaseq-visual">
+              <div class="speedup-number">24.7&times;</div>
+              <p class="speedup-caption">faster on 48 cores than on one thread, mean of three runs</p>
+              <div class="race-bars">
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-label">48 cores &middot; Nextflow</span>
+                    <span class="race-value">14 min (100%)</span>
+                  </div>
+                  <div class="race-track">
+                    <div class="race-fill race-fill--fast" data-target-width="100%"></div>
+                  </div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-label">1 thread &middot; serial</span>
+                    <span class="race-value">4% done at 14 min (5.8 h total)</span>
+                  </div>
+                  <div class="race-track">
+                    <div class="race-fill race-fill--slow" data-target-width="4%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Interface Adjudicator -->
         <article class="project-row">
           <div class="project-copy">
             <h3>Interface Adjudicator</h3>
@@ -234,66 +294,6 @@
                 <code class="cli-cmd" id="uvx-cmd">uvx interface-adjudicator</code>
                 <button type="button" class="text-action" id="copy-uvx">Copy</button>
                 <span class="copy-feedback" id="copy-uvx-status" role="status" aria-live="polite"></span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2: AI Medical Coding Assistant -->
-        <article class="project-row">
-          <div class="project-copy">
-            <h3>AI Medical Coding Assistant</h3>
-            <p>Turns free-text admission diagnoses into ICD-9 and ICD-10-CM codes. An LLM picks from retrieved candidates, quotes the words it used, and sends unsure cases to a person.</p>
-            <p class="project-links">
-              <a href="https://github.com/TLDDODO/icd9-mapper" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </p>
-          </div>
-          <div class="project-visual">
-            <div class="icd-demo" id="icd-demo">
-              <div class="icd-tabs" role="tablist" aria-label="Real admission diagnosis examples">
-                <button type="button" class="icd-tab is-active" role="tab" aria-selected="true" data-icd-index="0">SEPSIS;PNEUMONIA;TELEMETRY</button>
-                <button type="button" class="icd-tab" role="tab" aria-selected="false" data-icd-index="1">PNEUMONIA/HYPOGLCEMIA/SYNCOPE</button>
-                <button type="button" class="icd-tab" role="tab" aria-selected="false" data-icd-index="2">VF ARREST</button>
-                <button type="button" class="icd-tab" role="tab" aria-selected="false" data-icd-index="3">UROSEPSIS</button>
-              </div>
-              <div class="icd-panel" id="icd-panel" role="tabpanel"></div>
-              <p class="visual-footnote">First code correct for 80% of 95 admission diagnoses, up from 45% without the LLM (LLM-judged).</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3: RNA-seq Pipeline on the NUS Cluster -->
-        <article class="project-row">
-          <div class="project-copy">
-            <h3>RNA-seq Pipeline on the NUS Cluster</h3>
-            <p>A six-sample workflow that went from 5.8 hours on one thread to 14 minutes on 48 cores with Nextflow.</p>
-            <p class="project-links">
-              <a href="https://github.com/TLDDODO/rnaseq-hpc-benchmark" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </p>
-          </div>
-          <div class="project-visual">
-            <div class="rnaseq-visual" id="rnaseq-visual">
-              <div class="speedup-number">24.7&times;</div>
-              <p class="speedup-caption">faster on 48 cores than on one thread, mean of three runs</p>
-              <div class="race-bars">
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-label">48 cores &middot; Nextflow</span>
-                    <span class="race-value">14 min (100%)</span>
-                  </div>
-                  <div class="race-track">
-                    <div class="race-fill race-fill--fast" data-target-width="100%"></div>
-                  </div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-label">1 thread &middot; serial</span>
-                    <span class="race-value">4% done at 14 min (5.8 h total)</span>
-                  </div>
-                  <div class="race-track">
-                    <div class="race-fill race-fill--slow" data-target-width="4%"></div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

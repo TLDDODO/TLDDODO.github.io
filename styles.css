@@ -269,6 +269,7 @@ button:focus-visible,
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .hero-lead {
@@ -843,6 +844,12 @@ button:focus-visible,
   color: var(--ink-muted);
   padding: 6px 10px 8px 0;
   border-bottom: 1px solid var(--rule);
+}
+
+.icd-table th:last-child,
+.icd-table td:last-child,
+.icd-table .col-icd10 {
+  white-space: nowrap;
 }
 
 .icd-table td {
