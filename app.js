@@ -1,885 +1,915 @@
-(function () {
+(() => {
   "use strict";
 
-  var THEME_KEY = "yc-theme";
-  var EMAIL = "e1546946@u.nus.edu";
-  var INSTALL = "pip install interface-adjudicator";
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeColorMeta = document.getElementById("theme-color-meta");
+  const viewerPosterImg = document.getElementById("viewer-poster-img");
 
-  var BIBTEX = {
-    "jafc-probiotics": document.querySelector("#bibtex-jafc-probiotics code").textContent,
-    "foods-rpa": document.querySelector("#bibtex-foods-rpa code").textContent,
-    "lwt-buns": document.querySelector("#bibtex-lwt-buns code").textContent
+  const PALETTE = {
+    light: {
+      bg: "#ffffff",
+      outline: "#1a1a1a",
+      fat10: "#8B8F98",
+      mad2: "#D9DBE0",
+      lit: "#2457D6",
+      md: "#D92D20",
+      dim: "#E5E7EB",
+    },
+    dark: {
+      bg: "#0C0C0D",
+      outline: "#000000",
+      fat10: "#9AA0AB",
+      mad2: "#565B66",
+      lit: "#2457D6",
+      md: "#D92D20",
+      dim: "#252830",
+    },
   };
 
-  var REPLAY_STEPS = [
+  const REPLAY_STEPS = [
     {
-      title: "1/6 · search_literature",
-      desc: "PubMed live search (PMID 10200259) retrieves primary FAT10–MAD2 interaction literature.",
-      mode: "overview",
-      zoom: "all",
-      select: null
+      text: "Searches PubMed and finds the paper that reported FAT10 binding MAD2.",
+      mode: "none",
+      focus: null,
     },
     {
-      title: "2/6 · get_expected_interface_region",
-      desc: "Literature and NMR evidence expects the FAT10 UBL1 domain (residues 6–81, Cited) to mediate binding.",
-      mode: "literature",
-      zoom: "lit",
-      select: null
+      text: "Reads the published site: FAT10's first ubiquitin-like domain, residues 6–81.",
+      mode: "lit",
+      focus: null,
     },
     {
-      title: "3/6 · 100 ns MD + PDBe (O15205)",
-      desc: "15 MD contact fractions loaded (Live) with 4 PDBe entries (Cited; no binary FAT10–MAD2 complex structure).",
+      text: "Loads the simulation: 15 FAT10 residues touch MAD2 during 100 ns.",
       mode: "md",
-      zoom: "md",
-      select: null
+      focus: null,
     },
     {
-      title: "4/6 · validate_residues & map_residues",
-      desc: "15/15 residues matched UniProt O15205 (0 mismatches); all 6 persistent contacts (C160–G165) lie outside 6–81.",
-      mode: "both",
-      zoom: "all",
-      select: null
+      text: "Checks all 15 against UniProt. The six persistent contacts, 160–165, fall outside the published site.",
+      mode: "md",
+      focus: [160, 161, 162, 163, 164, 165],
     },
     {
-      title: "5/6 · Adversarial debate & Judge",
-      desc: "MD/structure vs Literature/NMR advocates debate; Judge declares no winner, notes the G164/G165 Gly-Gly tail and isolated-domain NMR 2MBE, and recommends NMR CSP / XL-MS / cryo-EM.",
+      text: "Stages a debate: one advocate for the structure, one for the literature. The judge names no winner.",
       mode: "both",
-      zoom: "cterm",
-      select: 163
+      focus: null,
     },
     {
-      title: "6/6 · submit_adjudication",
-      desc: "Reports C160–G165, flags the contradiction with 6–81, and emits calibrated low confidence.",
+      text: "Reports the conflict with low confidence (0.3) and recommends an experiment. 22.1 s, $0.0021.",
       mode: "both",
-      zoom: "all",
-      select: null,
-      summary: [
-        "Confidence 0.3",
-        "22.1 s",
-        "$0.0021",
-        "5 model calls",
-        "2 DBs",
-        "4 API calls",
-        "32 records"
-      ]
-    }
+      focus: null,
+    },
   ];
 
-  var themeToggle = document.getElementById("theme-toggle");
-  var filterEmpty = document.getElementById("filter-empty");
-  var unit = "s";
+  // Real outputs from TLDDODO/icd9-mapper main (d671d44, MiniLM baseline, threshold 0.92 + CMS 2018 GEMs)
+  const ICD_EXAMPLES = [
+    {
+      diagnosis: "HYPOTENSION, RENAL FAILURE",
+      status: "high confidence",
+      top3: [
+        { icd9: "4589", title: "Hypotension, unspecified", icd10: "I959" },
+        { icd9: "586", title: "Renal failure, unspecified", icd10: "N19" },
+        { icd9: "4588", title: "Other specified hypotension", icd10: "I9589" },
+      ],
+    },
+    {
+      diagnosis: "ACUTE CHOLECYSTITIS",
+      status: "high confidence",
+      top3: [
+        { icd9: "5750", title: "Acute cholecystitis", icd10: "K810" },
+        { icd9: "57512", title: "Acute and chronic cholecystitis", icd10: "K812" },
+        { icd9: "57510", title: "Cholecystitis, unspecified", icd10: "K819" },
+      ],
+    },
+    {
+      diagnosis: "VF ARREST",
+      status: "needs review",
+      top3: [
+        { icd9: "42741", title: "Ventricular fibrillation", icd10: "I4901" },
+        { icd9: "4275", title: "Cardiac arrest", icd10: "I469" },
+        { icd9: "42731", title: "Atrial fibrillation", icd10: "I4891" },
+      ],
+    },
+    {
+      diagnosis: "UPPER GI BLEED",
+      status: "needs review",
+      top3: [
+        { icd9: "5789", title: "Hemorrhage of gastrointestinal tract, unspecified", icd10: "K922" },
+        { icd9: "53501", title: "Acute gastritis, with hemorrhage", icd10: "K2901" },
+        { icd9: "53021", title: "Ulcer of esophagus with bleeding", icd10: "K2211" },
+      ],
+    },
+  ];
 
-  // 3D Viewer state
-  var viewer = null;
-  var metaByResi = {};
-  var litResis = [];
-  var mdResis = [];
-  var persistentMdResis = [];
-  var mad2Resis = [];
-  var viewMode = "both";
-  var selectedResi = null;
-  var seqCellsByResi = {};
-  var autoRotateAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var userInteracted = false;
-  var isStageVisible = true;
-  var rafId = null;
-  var lastFrameTs = 0;
-  var replayTimer = null;
-  var replayPlaying = false;
-  var replayIndex = -1;
-  var viewerReady = false;
-  var pendingReplayStart = false;
+  const DEFAULT_STATUS_HTML =
+    '<span class="hero-status-inner">Published NMR work puts the binding site on the <span class="text-lit">blue domain</span>. The AlphaFold 3 model, simulated for 100 ns, keeps it on the <span class="text-md">red tail</span>. Click any residue to look closer.</span>';
 
-  function currentTheme() {
-    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  function isDarkTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+
+  function getPalette() {
+    return isDarkTheme() ? PALETTE.dark : PALETTE.light;
   }
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch (e) {}
-    var next = theme === "dark" ? "light" : "dark";
-    themeToggle.setAttribute("aria-label", "Switch to " + next + " mode");
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0B0C" : "#FFFFFF");
-    if (viewer && viewerReady) {
-      viewer.setBackgroundColor(theme === "dark" ? "#141416" : "#F8F8F8", 1);
-      applyProteinStyle();
+    const next = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", next === "dark" ? "#0c0c0d" : "#ffffff");
+    }
+    if (themeToggle) {
+      themeToggle.textContent = next === "dark" ? "Light" : "Dark";
+      themeToggle.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+    }
+    if (viewerPosterImg) {
+      viewerPosterImg.src = next === "dark" ? "assets/hero-protein-dark.png" : "assets/hero-protein-light.png";
+    }
+    if (typeof updateStripVisuals === "function" && orderedResidues.length) {
+      updateStripVisuals(replayStepIndex >= 0 ? REPLAY_STEPS[replayStepIndex].mode : filterMode);
+    }
+    if (viewer && metaData) {
+      applyProteinStyles(
+        replayStepIndex >= 0 ? REPLAY_STEPS[replayStepIndex].mode : filterMode,
+        replayStepIndex >= 0 ? REPLAY_STEPS[replayStepIndex].focus : null
+      );
     }
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
+  function setupThemeToggle() {
+    applyTheme("light");
+    if (!themeToggle) return;
+    themeToggle.addEventListener("click", () => {
+      applyTheme(isDarkTheme() ? "light" : "dark");
+    });
+  }
+
+  function hexToRgb(hex) {
+    const clean = hex.replace("#", "");
+    return [
+      parseInt(clean.slice(0, 2), 16),
+      parseInt(clean.slice(2, 4), 16),
+      parseInt(clean.slice(4, 6), 16),
+    ];
+  }
+
+  function blendHex(hexA, hexB, t) {
+    const clamped = Math.max(0, Math.min(1, t));
+    const [r1, g1, b1] = hexToRgb(hexA);
+    const [r2, g2, b2] = hexToRgb(hexB);
+    const r = Math.round(r1 + (r2 - r1) * clamped);
+    const g = Math.round(g1 + (g2 - g1) * clamped);
+    const b = Math.round(b1 + (b2 - b1) * clamped);
+    return (
+      "#" +
+      [r, g, b]
+        .map((v) => v.toString(16).padStart(2, "0"))
+        .join("")
+    );
+  }
+
+  function displayResi(protein, rawResi) {
+    return protein === "MAD2" ? rawResi - 165 : rawResi;
+  }
+
+  function residueLabel(r) {
+    return `${r.protein} ${r.code}${displayResi(r.protein, r.resi)}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* =========================================================
+     1. HERO 3D PROTEIN VIEWER + FULL-WIDTH EVIDENCE STRIP
+     ========================================================= */
+  let viewer = null;
+  let metaData = null;
+  let residueByRaw = new Map();
+  let orderedResidues = [];
+  let cellByRaw = new Map();
+
+  let filterMode = "both"; // "both" | "lit" | "md"
+  let selectedRawResi = null;
+  let hoveredRawResi = null;
+
+  let replayTimer = null;
+  let replayStepIndex = -1;
+
+  // Oscillation state
+  let swayRaf = null;
+  let swayStopped = false;
+  let swayInView = true;
+  let swayStartMs = 0;
+  let swayLastAngle = 0;
+  const SWAY_MAX_DEG = 12;
+  const SWAY_PERIOD_MS = 14000;
+  const SWAY_TIMEOUT_MS = 40000;
+
+  const statusEl = document.getElementById("hero-status-text");
+  const filterLitBtn = document.getElementById("filter-lit");
+  const filterMdBtn = document.getElementById("filter-md");
+  const replayBtn = document.getElementById("replay-btn");
+  const seqFocusEl = document.getElementById("sequence-focus");
+  const stageEl = document.getElementById("viewer-stage");
+  const viewerEl = document.getElementById("protein-viewer");
+
+  function stopSway(permanent) {
+    if (swayRaf !== null) {
+      cancelAnimationFrame(swayRaf);
+      swayRaf = null;
     }
-    return new Promise(function (resolve, reject) {
-      var area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.left = "-9999px";
-      document.body.appendChild(area);
-      area.select();
-      try {
-        document.execCommand("copy");
-        resolve();
-      } catch (err) {
-        reject(err);
-      }
-      document.body.removeChild(area);
-    });
-  }
-
-  function flashStatus(node, message) {
-    if (!node) return;
-    node.textContent = message;
-    window.setTimeout(function () {
-      if (node.textContent === message) node.textContent = "";
-    }, 2200);
-  }
-
-  function formatRuntime(seconds) {
-    if (unit === "min") return (seconds / 60).toFixed(1) + " min";
-    if (unit === "h") return (seconds / 3600).toFixed(2) + " h";
-    return seconds.toLocaleString("en-US") + " s";
-  }
-
-  function renderRuntimes() {
-    document.querySelectorAll("[data-runtime]").forEach(function (node) {
-      node.textContent = formatRuntime(Number(node.getAttribute("data-runtime")));
-    });
-  }
-
-  function setExpanded(button, panel, open) {
-    button.setAttribute("aria-expanded", open ? "true" : "false");
-    panel.classList.toggle("is-open", open);
-    panel.inert = !open;
-    panel.setAttribute("aria-hidden", open ? "false" : "true");
-  }
-
-  function applyFilter(category) {
-    var rows = document.querySelectorAll(".project");
-    var visible = 0;
-    rows.forEach(function (row) {
-      var match = category === "all" || row.getAttribute("data-category") === category;
-      row.hidden = !match;
-      if (match) visible += 1;
-    });
-    filterEmpty.hidden = visible !== 0;
-    document.querySelectorAll("[data-filter]").forEach(function (btn) {
-      var active = btn.getAttribute("data-filter") === category;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-  }
-
-  // --- Power-saving auto-rotation ---
-  function stopAutoRotate(permanent) {
-    if (permanent) userInteracted = true;
-    if (rafId !== null) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
+    if (permanent) {
+      swayStopped = true;
     }
   }
 
-  function maybeStartAutoRotate() {
-    if (!viewerReady || !autoRotateAllowed || userInteracted || !isStageVisible || document.hidden || replayPlaying) {
+  function startSway() {
+    if (swayStopped || !viewer || !swayInView || prefersReducedMotion.matches) {
       return;
     }
-    if (rafId !== null) return;
-    lastFrameTs = 0;
-    function tick(ts) {
-      if (!viewerReady || userInteracted || !isStageVisible || document.hidden || replayPlaying) {
-        rafId = null;
+    if (swayRaf !== null) return;
+    if (!swayStartMs) {
+      swayStartMs = performance.now();
+    }
+
+    const tick = (now) => {
+      if (swayStopped || !swayInView || !viewer) {
+        swayRaf = null;
         return;
       }
-      if (!lastFrameTs || ts - lastFrameTs >= 33) {
-        var dt = lastFrameTs ? Math.min(ts - lastFrameTs, 100) : 33;
-        lastFrameTs = ts;
-        viewer.rotate(dt * 0.0085, "y");
-        viewer.render();
+      const elapsed = now - swayStartMs;
+      if (elapsed >= SWAY_TIMEOUT_MS) {
+        stopSway(true);
+        return;
       }
-      rafId = window.requestAnimationFrame(tick);
+      const angle = SWAY_MAX_DEG * Math.sin((elapsed / SWAY_PERIOD_MS) * Math.PI * 2);
+      const delta = angle - swayLastAngle;
+      swayLastAngle = angle;
+      viewer.rotate(delta, "y");
+      viewer.render();
+      swayRaf = requestAnimationFrame(tick);
+    };
+
+    swayRaf = requestAnimationFrame(tick);
+  }
+
+  function setInitialCamera() {
+    if (!viewer) return;
+    viewer.zoomTo();
+    const [x, y, z] = viewer.getView();
+    viewer.setView([x, y, z, 0, -0.6551, -0.3034, -0.332, 0.6071]);
+    viewer.zoomTo();
+    const isMobile = window.innerWidth <= 760;
+    viewer.zoom(isMobile ? 1.2 : 1.4);
+    swayLastAngle = 0;
+  }
+
+  function residueColor(r, mode, palette) {
+    if (r.protein === "MAD2") {
+      return palette.mad2;
     }
-    rafId = window.requestAnimationFrame(tick);
+    if (mode === "none") {
+      return palette.fat10;
+    }
+    if (mode === "lit") {
+      return r.inLit ? palette.lit : palette.fat10;
+    }
+    if (mode === "md") {
+      return r.md > 0 ? blendHex(palette.fat10, palette.md, r.md) : palette.fat10;
+    }
+    // mode === "both"
+    if (r.inLit) {
+      return palette.lit;
+    }
+    if (r.md > 0) {
+      return blendHex(palette.fat10, palette.md, r.md);
+    }
+    return palette.fat10;
   }
 
-  // --- 3D Styling & Sequence Track Sync ---
-  function updateModeButtons(activeMode) {
-    document.querySelectorAll("[data-view-mode]").forEach(function (btn) {
-      var active = btn.getAttribute("data-view-mode") === activeMode;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-  }
+  function applyProteinStyles(activeMode = filterMode, replayFocus = null) {
+    if (!viewer || !metaData) return;
+    const p = getPalette();
 
-  function updateSequenceColors() {
-    var showLit = viewMode === "literature" || viewMode === "both";
-    var showMd = viewMode === "md" || viewMode === "both";
-    Object.keys(seqCellsByResi).forEach(function (key) {
-      var resi = Number(key);
-      var cell = seqCellsByResi[resi];
-      var r = metaByResi[resi];
-      if (!cell || !r) return;
-      cell.classList.remove("is-lit", "is-md");
-      if (showMd && r.md > 0) {
-        cell.classList.add("is-md");
-      } else if (showLit && r.inLit) {
-        cell.classList.add("is-lit");
-      }
-    });
-  }
-
-  function updateSequenceSelection() {
-    Object.keys(seqCellsByResi).forEach(function (key) {
-      var resi = Number(key);
-      var cell = seqCellsByResi[resi];
-      if (!cell) return;
-      var active = resi === selectedResi;
-      cell.classList.toggle("is-selected", active);
-      cell.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-  }
-
-  function applyProteinStyle() {
-    if (!viewer || !viewerReady) return;
-    var dark = currentTheme() === "dark";
-    var fatGray = dark ? "#71717A" : "#9CA3AF";
-    var madGray = dark ? "#52525B" : "#CBD5E1";
-    var selColor = dark ? "#F4F4F5" : "#111111";
-
+    viewer.setBackgroundColor(p.bg, 1);
+    viewer.setViewStyle({ style: "outline", color: p.outline, width: 0.05 });
     viewer.removeAllLabels();
-    viewer.setStyle({}, { cartoon: { color: fatGray, thickness: 0.34 } });
-    viewer.setStyle({ resi: mad2Resis }, { cartoon: { color: madGray, thickness: 0.34 } });
 
-    if (viewMode === "literature" || viewMode === "both") {
-      viewer.setStyle({ resi: litResis }, { cartoon: { color: "#2563EB", thickness: 0.38 } });
-    }
+    // Base cartoons
+    viewer.setStyle(
+      { resi: rangeList(1, 165) },
+      { cartoon: { style: "oval", arrows: true, thickness: 0.4, color: p.fat10 } }
+    );
+    viewer.setStyle(
+      { resi: rangeList(166, 370) },
+      { cartoon: { style: "oval", arrows: true, thickness: 0.4, color: p.mad2 } }
+    );
 
-    if (viewMode === "md" || viewMode === "both") {
-      viewer.setStyle({ resi: mdResis }, { cartoon: { color: "#DC2626", thickness: 0.4 } });
-      viewer.addStyle({ resi: persistentMdResis }, { stick: { color: "#DC2626", radius: 0.14 } });
-    }
+    const showLit = activeMode === "both" || activeMode === "lit";
+    const showMd = activeMode === "both" || activeMode === "md";
 
-    if (selectedResi !== null && metaByResi[selectedResi]) {
-      var r = metaByResi[selectedResi];
-      viewer.addStyle(
-        { resi: selectedResi },
-        {
-          stick: { color: selColor, radius: 0.23 },
-          sphere: { color: selColor, radius: 0.32 }
-        }
+    if (showLit) {
+      viewer.setStyle(
+        { resi: rangeList(6, 81) },
+        { cartoon: { style: "oval", arrows: true, thickness: 0.4, color: p.lit } }
       );
-      var atoms = viewer.selectedAtoms({ resi: selectedResi, atom: "CA" });
-      if (!atoms || !atoms.length) {
-        atoms = viewer.selectedAtoms({ resi: selectedResi });
-      }
-      if (atoms && atoms.length) {
-        var a = atoms[0];
-        viewer.addLabel(r.resn + " " + r.resi, {
-          position: { x: a.x, y: a.y, z: a.z },
-          backgroundColor: dark ? "#141416" : "#FFFFFF",
-          backgroundOpacity: 0.92,
-          fontColor: dark ? "#F4F4F5" : "#111111",
-          borderColor: dark ? "#52525B" : "#111111",
-          borderThickness: 1,
-          fontSize: 11,
-          font: "JetBrains Mono, monospace",
-          inFront: true
-        });
+    }
+
+    if (showMd) {
+      for (const r of orderedResidues) {
+        if (r.protein !== "FAT10" || r.md <= 0) continue;
+        if (activeMode === "both" && r.inLit) continue;
+        const c = blendHex(p.fat10, p.md, r.md);
+        const isTail = r.resi >= 160 && r.resi <= 165;
+        const styleSpec = {
+          cartoon: { style: "oval", arrows: true, thickness: 0.4, color: c },
+        };
+        if (isTail) {
+          styleSpec.stick = { radius: 0.14, color: c };
+        }
+        viewer.setStyle({ resi: r.resi }, styleSpec);
       }
     }
 
-    updateSequenceColors();
-    updateSequenceSelection();
+    if (replayFocus && replayFocus.length > 0) {
+      for (const raw of replayFocus) {
+        const r = residueByRaw.get(raw);
+        if (!r) continue;
+        const c = blendHex(p.fat10, p.md, r.md);
+        viewer.setStyle(
+          { resi: raw },
+          {
+            cartoon: { style: "oval", arrows: true, thickness: 0.4, color: c },
+            stick: { radius: 0.2, color: c },
+          }
+        );
+      }
+    }
+
+    // Highlight selected or hovered residue
+    const activeRaw = selectedRawResi !== null ? selectedRawResi : hoveredRawResi;
+    if (activeRaw !== null) {
+      const r = residueByRaw.get(activeRaw);
+      if (r) {
+        const c = residueColor(r, activeMode, p);
+        viewer.addStyle(
+          { resi: activeRaw },
+          { stick: { radius: 0.22, color: c } }
+        );
+        const atoms = viewer.selectedAtoms({ resi: activeRaw, atom: "CA" });
+        if (atoms && atoms.length > 0) {
+          const a = atoms[0];
+          viewer.addLabel(residueLabel(r), {
+            position: { x: a.x, y: a.y, z: a.z },
+            backgroundColor: isDarkTheme() ? "rgba(12,12,13,0.88)" : "rgba(255,255,255,0.92)",
+            fontColor: isDarkTheme() ? "#f3f4f6" : "#111317",
+            fontSize: 12,
+            borderColor: isDarkTheme() ? "#343844" : "#d0d5dd",
+            borderThickness: 1,
+            inFront: true,
+          });
+        }
+      }
+    }
+
     viewer.render();
   }
 
-  function renderInspector(resi) {
-    var root = document.getElementById("residue-inspector");
-    if (!root) return;
-    if (resi === null || !metaByResi[resi]) {
-      root.innerHTML =
-        '<p class="inspector-placeholder">Click any residue in 3D or on the sequence tracks below to inspect MD contact occupancy and opposite-protein neighbors.</p>';
-      return;
+  function rangeList(start, end) {
+    const out = [];
+    for (let i = start; i <= end; i++) out.push(i);
+    return out;
+  }
+
+  function updateStripVisuals(activeMode = filterMode) {
+    const p = getPalette();
+    const showMd = activeMode === "both" || activeMode === "md";
+
+    for (const r of orderedResidues) {
+      const cell = cellByRaw.get(r.resi);
+      if (!cell) continue;
+      const tick = cell.querySelector(".res-tick");
+      const bar = cell.querySelector(".res-bar");
+      tick.style.background = residueColor(r, activeMode, p);
+      if (bar) {
+        bar.style.opacity = showMd ? "1" : "0.14";
+      }
+      cell.classList.toggle("is-selected", r.resi === selectedRawResi);
+      cell.classList.toggle("is-hovered", r.resi === hoveredRawResi);
     }
 
-    var r = metaByResi[resi];
-    var mdText = r.md > 0 ? (r.md * 100).toFixed(1) + "% (" + r.md.toFixed(3) + ")" : "0%";
-    var tags = "";
-    if (r.inLit) tags += '<span class="inspector-tag is-lit">Lit 6–81</span>';
-    if (r.md > 0) tags += '<span class="inspector-tag is-md">MD contact</span>';
+    if (filterLitBtn && filterMdBtn) {
+      filterLitBtn.setAttribute("aria-pressed", String(filterMode === "lit"));
+      filterMdBtn.setAttribute("aria-pressed", String(filterMode === "md"));
+      filterLitBtn.classList.toggle("is-dimmed", filterMode === "md");
+      filterMdBtn.classList.toggle("is-dimmed", filterMode === "lit");
+    }
 
-    var oppName = r.protein === "FAT10" ? "MAD2" : "FAT10";
-    var neighborHtml = "";
-    if (r.neighbors && r.neighbors.length) {
-      neighborHtml =
-        "<span>Near " + oppName + ":</span>" +
-        r.neighbors
-          .map(function (n) {
-            return (
-              '<button type="button" class="neighbor-chip" data-jump-resi="' +
-              n.resi +
-              '">' +
-              n.resn +
-              " " +
-              n.resi +
-              " (" +
-              n.dist.toFixed(1) +
-              " Å)</button>"
-            );
-          })
-          .join("");
+    if (seqFocusEl) {
+      if (selectedRawResi !== null) {
+        seqFocusEl.setAttribute("aria-activedescendant", `res-${selectedRawResi}`);
+      } else {
+        seqFocusEl.setAttribute("aria-activedescendant", "");
+      }
+    }
+  }
+
+  function formatResidueStatus(r) {
+    const num = displayResi(r.protein, r.resi);
+    const head = `<strong>${r.protein} ${r.code}${num}</strong> (${r.resn})`;
+
+    if (r.protein === "MAD2") {
+      // MD contacts were only computed on the FAT10 side: show ONLY opposite-protein neighbors, never 0%
+      if (r.neighbors && r.neighbors.length > 0) {
+        const list = r.neighbors
+          .slice(0, 4)
+          .map((n) => `${n.code}${displayResi(n.protein, n.resi)} (${n.dist.toFixed(1)} &Aring;)`)
+          .join(", ");
+        return `<span class="hero-status-inner">${head} &mdash; Nearby FAT10 residues: ${list}. <button type="button" class="status-reset" id="status-reset">Reset</button></span>`;
+      }
+      return `<span class="hero-status-inner">${head} &mdash; No FAT10 residues within 12 &Aring; in the simulated complex. <button type="button" class="status-reset" id="status-reset">Reset</button></span>`;
+    }
+
+    // FAT10 residue
+    const parts = [];
+    if (r.inLit) {
+      parts.push('<span class="text-lit">in published site (6&ndash;81)</span>');
     } else {
-      neighborHtml = "<span>Near " + oppName + ": none within 12 Å</span>";
+      parts.push("outside published site (6&ndash;81)");
     }
 
-    root.innerHTML =
-      '<div class="inspector-head">' +
-      '<span class="inspector-id">' +
-      r.resn +
-      " " +
-      r.resi +
-      ' <span class="inspector-tag">' +
-      r.protein +
-      "</span>" +
-      tags +
-      "</span>" +
-      '<span class="inspector-md">MD contact: <strong>' +
-      mdText +
-      "</strong></span>" +
-      "</div>" +
-      '<div class="inspector-neighbors">' +
-      neighborHtml +
-      "</div>";
+    if (r.md > 0) {
+      const pct = Math.round(r.md * 100);
+      parts.push(`<span class="text-md">${pct}% MD contact</span>`);
+    } else {
+      parts.push("no MD contact");
+    }
 
-    root.querySelectorAll("[data-jump-resi]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = Number(btn.getAttribute("data-jump-resi"));
-        selectResidue(target, true);
-      });
-    });
+    if (r.neighbors && r.neighbors.length > 0) {
+      const list = r.neighbors
+        .slice(0, 3)
+        .map((n) => `${n.code}${displayResi(n.protein, n.resi)} (${n.dist.toFixed(1)} &Aring;)`)
+        .join(", ");
+      parts.push(`near MAD2 ${list}`);
+    }
+
+    return `<span class="hero-status-inner">${head} &mdash; ${parts.join(" &middot; ")}. <button type="button" class="status-reset" id="status-reset">Reset</button></span>`;
   }
 
-  function selectResidue(resi, doZoom) {
-    if (!metaByResi[resi]) return;
-    stopAutoRotate(true);
-    selectedResi = resi;
-    renderInspector(resi);
-    applyProteinStyle();
-
-    if (doZoom && viewer && viewerReady) {
-      var r = metaByResi[resi];
-      var zoomSet = [resi];
-      if (r.neighbors && r.neighbors.length) {
-        for (var i = 0; i < Math.min(2, r.neighbors.length); i++) {
-          zoomSet.push(r.neighbors[i].resi);
-        }
-      } else {
-        for (var d = -3; d <= 3; d++) {
-          var cand = resi + d;
-          if (cand >= 1 && cand <= 370 && cand !== resi) zoomSet.push(cand);
-        }
-      }
-      viewer.zoomTo({ resi: zoomSet }, 420);
-    }
-  }
-
-  function setViewMode(mode, fromReplay) {
-    viewMode = mode;
-    updateModeButtons(mode);
-    applyProteinStyle();
-    if (!fromReplay) {
-      stopAutoRotate(true);
-    }
-  }
-
-  // --- Replay Agent Run ---
-  function setReplayButtonState(playing) {
-    var btn = document.getElementById("replay-btn");
-    var lbl = document.getElementById("replay-btn-label");
-    if (!btn || !lbl) return;
-    btn.classList.toggle("is-playing", playing);
-    btn.setAttribute("aria-pressed", playing ? "true" : "false");
-    lbl.textContent = playing ? "Stop replay" : "Replay agent run";
-  }
-
-  function stopReplay(hideBar) {
-    replayPlaying = false;
-    if (replayTimer !== null) {
-      window.clearTimeout(replayTimer);
-      replayTimer = null;
-    }
-    setReplayButtonState(false);
-    if (hideBar) {
-      var bar = document.getElementById("replay-bar");
-      if (bar) bar.hidden = true;
-      replayIndex = -1;
-    }
-  }
-
-  function applyReplayStep(index) {
-    var step = REPLAY_STEPS[index];
-    if (!step) return;
-    replayIndex = index;
-
-    var bar = document.getElementById("replay-bar");
-    var titleEl = document.getElementById("replay-step-title");
-    var descEl = document.getElementById("replay-step-desc");
-    if (bar) bar.hidden = false;
-    if (titleEl) titleEl.textContent = step.title;
-    if (descEl) {
-      var extra = "";
-      if (step.summary) {
-        extra =
-          '<div class="replay-summary-badge">' +
-          step.summary
-            .map(function (item) {
-              return "<span>" + item + "</span>";
-            })
-            .join("") +
-          "</div>";
-      }
-      descEl.innerHTML = step.desc + extra;
-    }
-
-    document.querySelectorAll("[data-replay-step]").forEach(function (dot) {
-      var active = Number(dot.getAttribute("data-replay-step")) === index;
-      dot.classList.toggle("is-active", active);
-      dot.setAttribute("aria-selected", active ? "true" : "false");
-    });
-
-    selectedResi = step.select;
-    renderInspector(selectedResi);
-    setViewMode(step.mode, true);
-
-    if (viewer && viewerReady) {
-      if (step.zoom === "lit") {
-        viewer.zoomTo({ resi: litResis }, 480);
-      } else if (step.zoom === "md") {
-        viewer.zoomTo({ resi: mdResis }, 480);
-      } else if (step.zoom === "cterm") {
-        viewer.zoomTo({ resi: [159, 160, 161, 162, 163, 164, 165, 229, 319, 320, 332] }, 480);
-      } else {
-        viewer.zoomTo({}, 480);
-      }
-    }
-  }
-
-  function startReplay() {
-    if (!viewerReady) {
-      pendingReplayStart = true;
+  function updateStatusBar() {
+    if (!statusEl) return;
+    if (replayStepIndex >= 0 && replayStepIndex < REPLAY_STEPS.length) {
+      const step = REPLAY_STEPS[replayStepIndex];
+      statusEl.innerHTML = `<span class="hero-status-inner"><span class="status-step">${replayStepIndex + 1}/6</span> ${escapeHtml(step.text)}</span>`;
       return;
     }
-    stopAutoRotate(true);
-    stopReplay(false);
-    replayPlaying = true;
-    setReplayButtonState(true);
-
-    function runStep(i) {
-      if (!replayPlaying) return;
-      applyReplayStep(i);
-      if (i + 1 < REPLAY_STEPS.length) {
-        replayTimer = window.setTimeout(function () {
-          runStep(i + 1);
-        }, 3100);
-      } else {
-        replayPlaying = false;
-        replayTimer = null;
-        setReplayButtonState(false);
-      }
-    }
-
-    runStep(0);
-  }
-
-  // --- Sequence Track Construction ---
-  function buildSequenceTracks(residues) {
-    var fatTrack = document.getElementById("seq-fat10");
-    var madTrack = document.getElementById("seq-mad2");
-    if (!fatTrack || !madTrack) return;
-
-    var fatFrag = document.createDocumentFragment();
-    var madFrag = document.createDocumentFragment();
-
-    residues.forEach(function (r) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "seq-cell";
-      btn.setAttribute("data-resi", String(r.resi));
-      btn.setAttribute("aria-pressed", "false");
-      var mdPct = r.md > 0 ? " · MD " + (r.md * 100).toFixed(0) + "%" : "";
-      var label = r.protein + " " + r.resn + " " + r.resi + mdPct;
-      btn.setAttribute("aria-label", label);
-      btn.title = label;
-      btn.addEventListener("click", function () {
-        stopReplay(false);
-        selectResidue(r.resi, true);
-      });
-
-      seqCellsByResi[r.resi] = btn;
-      if (r.protein === "FAT10") {
-        fatFrag.appendChild(btn);
-      } else {
-        madFrag.appendChild(btn);
-      }
-    });
-
-    fatTrack.innerHTML = "";
-    madTrack.innerHTML = "";
-    fatTrack.appendChild(fatFrag);
-    madTrack.appendChild(madFrag);
-  }
-
-  // --- Page Scroll Protection on Viewer Stage ---
-  function attachStageGuards(stage) {
-    // 1. Wheel always scrolls page; never let 3Dmol hijack wheel zoom
-    stage.addEventListener(
-      "wheel",
-      function (e) {
-        e.stopPropagation();
-      },
-      { capture: true, passive: true }
-    );
-
-    // 2. Stop auto-rotation immediately on any pointer interaction
-    ["pointerdown", "mousedown", "touchstart"].forEach(function (evt) {
-      stage.addEventListener(
-        evt,
-        function () {
-          stopAutoRotate(true);
-        },
-        { capture: true, passive: true }
-      );
-    });
-
-    // 3. Mobile vertical swipe scrolls page cleanly; horizontal drag rotates 3D
-    var touchStartX = 0;
-    var touchStartY = 0;
-    var touchMode = null;
-
-    stage.addEventListener(
-      "touchstart",
-      function (e) {
-        if (e.touches && e.touches.length === 1) {
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
-          touchMode = null;
+    if (selectedRawResi !== null) {
+      const r = residueByRaw.get(selectedRawResi);
+      if (r) {
+        statusEl.innerHTML = formatResidueStatus(r);
+        const resetBtn = document.getElementById("status-reset");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            selectedRawResi = null;
+            updateStripVisuals();
+            applyProteinStyles();
+            updateStatusBar();
+          });
         }
-      },
-      { capture: true, passive: true }
-    );
-
-    stage.addEventListener(
-      "touchmove",
-      function (e) {
-        if (!e.touches || e.touches.length !== 1) return;
-        var dx = e.touches[0].clientX - touchStartX;
-        var dy = e.touches[0].clientY - touchStartY;
-        if (touchMode === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-          touchMode = Math.abs(dy) >= Math.abs(dx) ? "scroll" : "rotate";
-        }
-        if (touchMode === "scroll") {
-          e.stopPropagation();
-        }
-      },
-      { capture: true, passive: true }
-    );
-
-    stage.addEventListener(
-      "touchend",
-      function () {
-        touchMode = null;
-      },
-      { capture: true, passive: true }
-    );
-  }
-
-  // --- Deferred Script & Data Loader ---
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      if (window.$3Dmol) {
-        resolve();
         return;
       }
-      var s = document.createElement("script");
-      s.src = src;
-      s.async = true;
-      s.onload = resolve;
-      s.onerror = function () {
-        reject(new Error("Failed to load " + src));
-      };
-      document.body.appendChild(s);
-    });
+    }
+    statusEl.innerHTML = DEFAULT_STATUS_HTML;
   }
 
-  function initProteinViewer() {
-    var stage = document.getElementById("viewer-stage");
-    var viewport = document.getElementById("protein-viewport");
-    var loading = document.getElementById("viewer-loading");
-    if (!stage || !viewport) return;
+  function selectResidue(rawResi) {
+    stopSway(true);
+    if (replayTimer !== null) {
+      stopReplay(false);
+    }
+    selectedRawResi = rawResi;
+    updateStripVisuals();
+    applyProteinStyles();
+    updateStatusBar();
+  }
 
-    attachStageGuards(stage);
+  function hoverResidue(rawResi) {
+    if (hoveredRawResi === rawResi) return;
+    hoveredRawResi = rawResi;
+    updateStripVisuals(replayStepIndex >= 0 ? REPLAY_STEPS[replayStepIndex].mode : filterMode);
+    if (replayStepIndex < 0) {
+      applyProteinStyles();
+    }
+  }
 
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(
-        function (entries) {
-          isStageVisible = entries[0] ? entries[0].isIntersecting : true;
-          if (!isStageVisible) {
-            stopAutoRotate(false);
-          } else {
-            maybeStartAutoRotate();
-          }
-        },
-        { threshold: 0.05 }
-      );
-      io.observe(stage);
+  function buildSequenceStrip() {
+    const fat10Container = document.getElementById("fat10-cells");
+    const mad2Container = document.getElementById("mad2-cells");
+    if (!fat10Container || !mad2Container || !metaData) return;
+
+    fat10Container.innerHTML = "";
+    mad2Container.innerHTML = "";
+    cellByRaw.clear();
+
+    for (const r of orderedResidues) {
+      const cell = document.createElement("div");
+      cell.className = "res-cell";
+      cell.id = `res-${r.resi}`;
+      cell.setAttribute("role", "option");
+      cell.setAttribute("aria-selected", "false");
+      cell.dataset.resi = String(r.resi);
+      cell.title =
+        r.protein === "MAD2"
+          ? `MAD2 ${r.code}${displayResi("MAD2", r.resi)}`
+          : `FAT10 ${r.code}${r.resi}${r.md > 0 ? ` · ${Math.round(r.md * 100)}% MD contact` : ""}`;
+
+      const barWrap = document.createElement("div");
+      barWrap.className = "res-bar-wrap";
+      if (r.protein === "FAT10" && r.md > 0) {
+        const bar = document.createElement("div");
+        bar.className = "res-bar";
+        bar.style.height = `${Math.max(8, Math.round(r.md * 100))}%`;
+        barWrap.appendChild(bar);
+      }
+
+      const tick = document.createElement("div");
+      tick.className = "res-tick";
+
+      cell.appendChild(barWrap);
+      cell.appendChild(tick);
+
+      cell.addEventListener("mouseenter", () => hoverResidue(r.resi));
+      cell.addEventListener("mouseleave", () => hoverResidue(null));
+      cell.addEventListener("click", () => selectResidue(r.resi));
+
+      cellByRaw.set(r.resi, cell);
+      if (r.protein === "FAT10") {
+        fat10Container.appendChild(cell);
+      } else {
+        mad2Container.appendChild(cell);
+      }
     }
 
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        stopAutoRotate(false);
-      } else {
-        maybeStartAutoRotate();
+    updateStripVisuals();
+  }
+
+  function setupStripInteractions() {
+    if (filterLitBtn) {
+      filterLitBtn.addEventListener("click", () => {
+        stopSway(true);
+        if (replayTimer !== null) stopReplay(false);
+        filterMode = filterMode === "lit" ? "both" : "lit";
+        updateStripVisuals();
+        applyProteinStyles();
+      });
+    }
+
+    if (filterMdBtn) {
+      filterMdBtn.addEventListener("click", () => {
+        stopSway(true);
+        if (replayTimer !== null) stopReplay(false);
+        filterMode = filterMode === "md" ? "both" : "md";
+        updateStripVisuals();
+        applyProteinStyles();
+      });
+    }
+
+    if (seqFocusEl) {
+      seqFocusEl.addEventListener("keydown", (e) => {
+        if (!orderedResidues.length) return;
+        const currentIdx =
+          selectedRawResi !== null
+            ? orderedResidues.findIndex((r) => r.resi === selectedRawResi)
+            : -1;
+
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const nextIdx = currentIdx < 0 ? 0 : Math.min(orderedResidues.length - 1, currentIdx + 1);
+          selectResidue(orderedResidues[nextIdx].resi);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prevIdx = currentIdx <= 0 ? 0 : currentIdx - 1;
+          selectResidue(orderedResidues[prevIdx].resi);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          selectResidue(orderedResidues[0].resi);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          selectResidue(orderedResidues[orderedResidues.length - 1].resi);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          selectedRawResi = null;
+          updateStripVisuals();
+          applyProteinStyles();
+          updateStatusBar();
+        }
+      });
+    }
+  }
+
+  function stopReplay(restoreDefault = true) {
+    if (replayTimer !== null) {
+      clearTimeout(replayTimer);
+      replayTimer = null;
+    }
+    replayStepIndex = -1;
+    if (replayBtn) {
+      replayBtn.textContent = "Replay the agent’s run";
+    }
+    if (restoreDefault) {
+      updateStripVisuals(filterMode);
+      applyProteinStyles(filterMode, null);
+      updateStatusBar();
+    }
+  }
+
+  function runReplayStep(idx) {
+    if (idx >= REPLAY_STEPS.length) {
+      stopReplay(true);
+      return;
+    }
+    replayStepIndex = idx;
+    const step = REPLAY_STEPS[idx];
+    if (replayBtn) {
+      replayBtn.textContent = "Stop replay";
+    }
+    updateStripVisuals(step.mode);
+    applyProteinStyles(step.mode, step.focus);
+    updateStatusBar();
+
+    replayTimer = setTimeout(() => {
+      runReplayStep(idx + 1);
+    }, idx === REPLAY_STEPS.length - 1 ? 4200 : 3200);
+  }
+
+  function setupReplayButton() {
+    if (!replayBtn) return;
+    replayBtn.addEventListener("click", () => {
+      stopSway(true);
+      if (replayTimer !== null) {
+        stopReplay(true);
+        return;
       }
+      selectedRawResi = null;
+      runReplayStep(0);
     });
+  }
 
-    Promise.all([
-      loadScript("assets/vendor/3Dmol-min.js"),
-      fetch("data/complex_protein_noH.pdb").then(function (r) {
-        if (!r.ok) throw new Error("PDB HTTP " + r.status);
-        return r.text();
-      }),
-      fetch("data/protein_meta.json").then(function (r) {
-        if (!r.ok) throw new Error("Meta HTTP " + r.status);
-        return r.json();
-      })
-    ])
-      .then(function (results) {
-        var pdbText = results[1];
-        var meta = results[2];
+  async function initHeroProtein() {
+    try {
+      const [metaRes, pdbRes] = await Promise.all([
+        fetch("data/protein_meta.json"),
+        fetch("data/complex_protein_noH.pdb"),
+      ]);
+      metaData = await metaRes.json();
+      const pdbText = await pdbRes.text();
 
-        meta.residues.forEach(function (r) {
-          metaByResi[r.resi] = r;
-          if (r.inLit) litResis.push(r.resi);
-          if (r.md > 0) mdResis.push(r.resi);
-          if (r.md >= 0.5) persistentMdResis.push(r.resi);
-          if (r.protein === "MAD2") mad2Resis.push(r.resi);
-        });
+      orderedResidues = metaData.residues;
+      for (const r of orderedResidues) {
+        residueByRaw.set(r.resi, r);
+      }
 
-        buildSequenceTracks(meta.residues);
+      buildSequenceStrip();
+      setupStripInteractions();
+      setupReplayButton();
 
-        var bg = currentTheme() === "dark" ? "#141416" : "#F8F8F8";
-        viewer = window.$3Dmol.createViewer(viewport, {
-          backgroundColor: bg,
-          antialias: true,
-          disableFog: true
-        });
+      if (!viewerEl || typeof window.$3Dmol === "undefined") {
+        return;
+      }
 
-        viewer.addModel(pdbText, "pdb");
-        viewer.setClickable({}, true, function (atom) {
-          if (atom && typeof atom.resi === "number") {
-            stopReplay(false);
-            selectResidue(atom.resi, true);
+      const p = getPalette();
+      viewer = window.$3Dmol.createViewer(viewerEl, {
+        backgroundColor: p.bg,
+        antialias: true,
+        cartoonQuality: 10,
+      });
+
+      viewer.addModel(pdbText, "pdb");
+      applyProteinStyles("both", null);
+      setInitialCamera();
+
+      viewer.setClickable({}, true, (atom) => {
+        if (!atom || typeof atom.resi !== "number") return;
+        if (residueByRaw.has(atom.resi)) {
+          selectResidue(atom.resi);
+        }
+      });
+
+      viewer.render();
+      if (stageEl) {
+        stageEl.classList.add("is-ready");
+      }
+
+      // Stop sway on any user pointer/wheel interaction
+      ["pointerdown", "mousedown", "touchstart", "wheel"].forEach((evt) => {
+        viewerEl.addEventListener(evt, () => stopSway(true), { passive: true });
+      });
+
+      // Pause/stop sway when scrolled out of viewport
+      if ("IntersectionObserver" in window && stageEl) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const visible = entries[0]?.isIntersecting ?? false;
+            swayInView = visible;
+            if (!visible) {
+              stopSway(false);
+            } else if (!swayStopped) {
+              startSway();
+            }
+          },
+          { threshold: 0.15 }
+        );
+        io.observe(stageEl);
+      }
+
+      startSway();
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (viewer) {
+            viewer.resize();
+            viewer.render();
           }
-        });
-
-        viewerReady = true;
-        applyProteinStyle();
-        viewer.zoomTo();
-        viewer.zoom(1.06);
-        viewer.render();
-
-        if (loading) loading.hidden = true;
-
-        if (pendingReplayStart) {
-          pendingReplayStart = false;
-          startReplay();
-        } else {
-          maybeStartAutoRotate();
-        }
-      })
-      .catch(function (err) {
-        if (loading) {
-          loading.textContent = "3D structure unavailable (" + err.message + ")";
-        }
+        }, 120);
       });
+    } catch (err) {
+      console.error("Failed to initialize protein viewer:", err);
+    }
   }
 
-  // --- Wire UI Controls ---
-  document.querySelectorAll(".panel").forEach(function (panel) {
-    panel.inert = true;
-    panel.setAttribute("aria-hidden", "true");
-  });
+  /* =========================================================
+     2. PROJECT 1: COPY CLI COMMAND
+     ========================================================= */
+  function initCopyUvx() {
+    const btn = document.getElementById("copy-uvx");
+    const cmd = document.getElementById("uvx-cmd");
+    const status = document.getElementById("copy-uvx-status");
+    if (!btn || !cmd) return;
 
-  applyTheme(currentTheme());
-  applyFilter("all");
-
-  themeToggle.addEventListener("click", function () {
-    applyTheme(currentTheme() === "dark" ? "light" : "dark");
-  });
-
-  document.querySelectorAll("[data-view-mode]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      stopReplay(true);
-      setViewMode(btn.getAttribute("data-view-mode"), false);
-    });
-  });
-
-  var replayBtn = document.getElementById("replay-btn");
-  if (replayBtn) {
-    replayBtn.addEventListener("click", function () {
-      if (replayPlaying) {
-        stopReplay(false);
-      } else {
-        startReplay();
+    btn.addEventListener("click", async () => {
+      const text = cmd.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) status.textContent = "Copied";
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (status) status.textContent = "Copied";
       }
+      setTimeout(() => {
+        if (status) status.textContent = "";
+      }, 1800);
     });
   }
 
-  document.querySelectorAll("[data-replay-step]").forEach(function (dot) {
-    dot.addEventListener("click", function () {
-      stopAutoRotate(true);
-      stopReplay(false);
-      applyReplayStep(Number(dot.getAttribute("data-replay-step")));
-    });
-  });
+  /* =========================================================
+     3. PROJECT 2: INTERACTIVE ICD-9 EXAMPLES (MAIN OUTPUTS)
+     ========================================================= */
+  function initIcdDemo() {
+    const tabs = Array.from(document.querySelectorAll(".icd-tab"));
+    const panel = document.getElementById("icd-panel");
+    if (!tabs.length || !panel) return;
 
-  var zoomInBtn = document.getElementById("viewer-zoom-in");
-  if (zoomInBtn) {
-    zoomInBtn.addEventListener("click", function () {
-      stopAutoRotate(true);
-      if (viewer && viewerReady) viewer.zoom(1.22, 200);
-    });
-  }
+    function render(index) {
+      const ex = ICD_EXAMPLES[index] || ICD_EXAMPLES[0];
+      const statusClass =
+        ex.status === "high confidence" ? "icd-status--high" : "icd-status--review";
 
-  var zoomOutBtn = document.getElementById("viewer-zoom-out");
-  if (zoomOutBtn) {
-    zoomOutBtn.addEventListener("click", function () {
-      stopAutoRotate(true);
-      if (viewer && viewerReady) viewer.zoom(0.82, 200);
-    });
-  }
+      const rows = ex.top3
+        .map(
+          (row) => `
+          <tr>
+            <td class="code-cell">${escapeHtml(row.icd9)}</td>
+            <td>${escapeHtml(row.title)}</td>
+            <td class="code-cell">${escapeHtml(row.icd10)}</td>
+          </tr>`
+        )
+        .join("");
 
-  var resetBtn = document.getElementById("viewer-reset");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", function () {
-      stopAutoRotate(true);
-      stopReplay(true);
-      selectedResi = null;
-      renderInspector(null);
-      viewMode = "both";
-      updateModeButtons("both");
-      applyProteinStyle();
-      if (viewer && viewerReady) {
-        viewer.zoomTo({}, 360);
-      }
-    });
-  }
+      panel.innerHTML = `
+        <div class="icd-meta">
+          <span class="icd-query">${escapeHtml(ex.diagnosis)}</span>
+          <span class="icd-status ${statusClass}">${escapeHtml(ex.status)}</span>
+        </div>
+        <table class="icd-table">
+          <thead>
+            <tr>
+              <th>ICD-9</th>
+              <th>Description</th>
+              <th>ICD-10-CM</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
 
-  var jumpReplayBtn = document.getElementById("jump-replay");
-  if (jumpReplayBtn) {
-    jumpReplayBtn.addEventListener("click", function () {
-      var hero = document.getElementById("about");
-      if (hero) hero.scrollIntoView({ behavior: "smooth" });
-      startReplay();
-    });
-  }
-
-  document.querySelectorAll("[data-filter]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      applyFilter(btn.getAttribute("data-filter"));
-    });
-  });
-
-  document.querySelectorAll("[data-details]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-details");
-      var panel = document.getElementById("details-" + id);
-      var open = btn.getAttribute("aria-expanded") !== "true";
-      setExpanded(btn, panel, open);
-    });
-  });
-
-  document.querySelectorAll("[data-bibtex]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-bibtex");
-      var panel = document.getElementById("bibtex-" + key);
-      var open = btn.getAttribute("aria-expanded") !== "true";
-      setExpanded(btn, panel, open);
-    });
-  });
-
-  document.querySelectorAll("[data-copy-bibtex]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-copy-bibtex");
-      var status = document.querySelector('[data-bibtex-status="' + key + '"]');
-      copyText(BIBTEX[key]).then(
-        function () {
-          flashStatus(status, "Copied");
-          btn.textContent = "Copied";
-          window.setTimeout(function () {
-            btn.textContent = "Copy";
-          }, 1800);
-        },
-        function () {
-          flashStatus(status, "Copy failed");
-        }
-      );
-    });
-  });
-
-  document.querySelectorAll("[data-unit]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      unit = btn.getAttribute("data-unit");
-      document.querySelectorAll("[data-unit]").forEach(function (other) {
-        var active = other.getAttribute("data-unit") === unit;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-pressed", active ? "true" : "false");
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
       });
-      renderRuntimes();
-    });
-  });
+    }
 
-  var copyInstall = document.getElementById("copy-install");
-  if (copyInstall) {
-    copyInstall.addEventListener("click", function () {
-      copyText(INSTALL).then(
-        function () {
-          flashStatus(document.getElementById("copy-install-status"), "Copied");
-          copyInstall.textContent = "Copy";
-          window.setTimeout(function () {
-            copyInstall.textContent = "Copy";
-          }, 1800);
-        },
-        function () {
-          flashStatus(document.getElementById("copy-install-status"), "Copy failed");
-        }
-      );
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        render(Number(tab.dataset.icdIndex || 0));
+      });
     });
+
+    render(0);
   }
 
-  document.querySelectorAll("[data-copy-email]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      var statusId = link.closest("#contact") ? "contact-email-status" : "hero-email-status";
-      copyText(EMAIL).then(
-        function () {
-          flashStatus(document.getElementById(statusId), "Copied " + EMAIL);
-        },
-        function () {
-          flashStatus(document.getElementById(statusId), "Copy failed");
-        }
-      );
-    });
-  });
+  /* =========================================================
+     4. PROJECT 3: RNA-SEQ 24.7x RACE BARS (PLAY ONCE ON VIEW)
+     ========================================================= */
+  function initRnaSeqRace() {
+    const container = document.getElementById("rnaseq-visual");
+    if (!container) return;
+    const fills = Array.from(container.querySelectorAll(".race-fill"));
 
-  // Defer 3Dmol.js & PDB/JSON loading strictly until after window load
-  if (document.readyState === "complete") {
-    window.setTimeout(initProteinViewer, 60);
-  } else {
-    window.addEventListener("load", function () {
-      window.setTimeout(initProteinViewer, 60);
-    });
+    const trigger = () => {
+      fills.forEach((el) => {
+        el.style.width = el.dataset.targetWidth || "0%";
+      });
+    };
+
+    if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
+      trigger();
+      return;
+    }
+
+    let played = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (played) return;
+        if (entries[0]?.isIntersecting) {
+          played = true;
+          requestAnimationFrame(trigger);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    io.observe(container);
   }
+
+  /* =========================================================
+     5. PROJECT 4: DLBCL 1,001 DOTS (77 x 13)
+     ========================================================= */
+  function initCohortGrid() {
+    const svg = document.getElementById("cohort-grid");
+    if (!svg) return;
+
+    const cols = 77;
+    const rows = 13;
+    const step = 8;
+    const radius = 2.6;
+    const offsetX = 4;
+    const offsetY = 5;
+
+    const frag = document.createDocumentFragment();
+    const ns = "http://www.w3.org/2000/svg";
+
+    // Fill column-by-column so cohorts read cleanly left-to-right
+    let idx = 0;
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows; r++) {
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", String(offsetX + c * step));
+        dot.setAttribute("cy", String(offsetY + r * step));
+        dot.setAttribute("r", String(radius));
+        let cls = "cohort-dot--miss";
+        if (idx < 75) {
+          cls = "cohort-dot--fish";
+        } else if (idx < 523) {
+          cls = "cohort-dot--clin";
+        }
+        dot.setAttribute("class", cls);
+        frag.appendChild(dot);
+        idx++;
+      }
+    }
+    svg.appendChild(frag);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    setupThemeToggle();
+    initCopyUvx();
+    initIcdDemo();
+    initRnaSeqRace();
+    initCohortGrid();
+    initHeroProtein();
+  });
 })();
