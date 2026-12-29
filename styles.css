@@ -327,6 +327,13 @@ button:focus-visible,
   min-width: 0;
 }
 
+.hero-visual-caption {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
 .viewer-stage {
   position: relative;
   width: 100%;

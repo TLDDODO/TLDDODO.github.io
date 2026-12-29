@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yu Chen | AI agents that show their evidence</title>
-  <meta name="description" content="AI agents for medical coding, protein evidence and health data. 41% to 75% first-choice accuracy, 24.7x faster pipelines, live on PyPI. MSc at NUS.">
+  <title>Yu Chen | Real-world health data</title>
+  <meta name="description" content="Hospital records, patient cohorts and sequencing data, analysed with statistics, machine learning and AI. MSc in Precision Health and Medicine at NUS.">
   <meta name="theme-color" content="#ffffff" id="theme-color-meta">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tlddodo.github.io/">
-  <meta property="og:title" content="Yu Chen | AI agents that show their evidence">
-  <meta property="og:description" content="AI agents for medical coding, protein evidence and health data. 41% to 75% first-choice accuracy, 24.7x faster pipelines, live on PyPI. MSc at NUS.">
+  <meta property="og:title" content="Yu Chen | Real-world health data">
+  <meta property="og:description" content="Hospital records, patient cohorts and sequencing data, analysed with statistics, machine learning and AI. MSc in Precision Health and Medicine at NUS.">
   <meta property="og:image" content="https://tlddodo.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yu Chen | AI agents that show their evidence">
+  <meta property="og:image:alt" content="Yu Chen | Real-world health data">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yu Chen | AI agents that show their evidence">
-  <meta name="twitter:description" content="AI agents for medical coding, protein evidence and health data. 41% to 75% first-choice accuracy, 24.7x faster pipelines, live on PyPI. MSc at NUS.">
+  <meta name="twitter:title" content="Yu Chen | Real-world health data">
+  <meta name="twitter:description" content="Hospital records, patient cohorts and sequencing data, analysed with statistics, machine learning and AI. MSc in Precision Health and Medicine at NUS.">
   <meta name="twitter:image" content="https://tlddodo.github.io/assets/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -55,9 +55,9 @@
             </div>
           </div>
 
-          <h1 id="hero-heading">I turn manual data work into AI agents that show their evidence.</h1>
+          <h1 id="hero-heading">I turn real-world health data into answers people can check.</h1>
 
-          <p class="hero-lead">The one shown here works out where two proteins bind. One side argues from the papers, one from the 3D structure, and a judge calls out the conflict. It is live on PyPI and the official MCP Registry.</p>
+          <p class="hero-lead">I work with hospital records, patient cohorts and sequencing data. I use statistics, machine learning or AI, whichever fits the question.</p>
 
           <div class="hero-metrics" aria-label="Selected results">
             <div class="hero-metric">
@@ -65,12 +65,12 @@
               <p class="hero-metric-caption">first-choice accuracy on medical coding, up from 41%</p>
             </div>
             <div class="hero-metric">
-              <div class="hero-metric-value">24.7&times;</div>
-              <p class="hero-metric-caption">faster RNA-seq run, 5.8 hours to 14 minutes</p>
+              <div class="hero-metric-value">1,001</div>
+              <p class="hero-metric-caption">lymphoma patients in a real-world survival study</p>
             </div>
             <div class="hero-metric">
-              <div class="hero-metric-value">700+</div>
-              <p class="hero-metric-caption">automated tests on my published AI agent</p>
+              <div class="hero-metric-value">24.7&times;</div>
+              <p class="hero-metric-caption">faster RNA-seq run, 5.8 hours to 14 minutes</p>
             </div>
             <div class="hero-metric">
               <div class="hero-metric-value">2</div>
@@ -94,6 +94,7 @@
             </picture>
             <div class="viewer-canvas" id="protein-viewer" aria-label="Interactive 3D structure of the FAT10–MAD2 complex"></div>
           </div>
+          <p class="hero-visual-caption">One of my projects: an AI agent that checks where two proteins bind</p>
         </div>
       </div>
 
@@ -173,7 +174,29 @@
           </div>
         </article>
 
-        <!-- Project 2: RNA-seq Pipeline on the NUS Cluster -->
+        <!-- Project 2: Lymphoma Survival with Missing Genetic Tests -->
+        <article class="project-row">
+          <div class="project-copy">
+            <h3>Lymphoma Survival with Missing Genetic Tests</h3>
+            <p>Builds survival models for diffuse large B-cell lymphoma from real-world data, and separates the value of genetic tests from the bias of who gets tested.</p>
+            <p class="project-links">
+              <a href="https://github.com/TLDDODO/survival-analysis-dlbcl" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+          </div>
+          <div class="project-visual">
+            <div class="cohort-visual">
+              <div class="cohort-header">1,001 DLBCL patients</div>
+              <svg id="cohort-grid" class="cohort-svg" viewBox="0 0 616 108" role="img" aria-label="1,001 patients arranged in a 77 by 13 dot grid: 75 dark dots with complete clinical and FISH data, 448 medium gray dots with complete clinical data and incomplete FISH, and 478 light gray dots with missing clinical fields."></svg>
+              <div class="cohort-legend">
+                <span class="cohort-key"><span class="cohort-swatch cohort-swatch--fish"></span>75 clinical and FISH data complete</span>
+                <span class="cohort-key"><span class="cohort-swatch cohort-swatch--clin"></span>448 clinical data complete, FISH incomplete</span>
+                <span class="cohort-key"><span class="cohort-swatch cohort-swatch--miss"></span>478 missing clinical fields</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: RNA-seq Pipeline on the NUS Cluster -->
         <article class="project-row">
           <div class="project-copy">
             <h3>RNA-seq Pipeline on the NUS Cluster</h3>
@@ -210,7 +233,7 @@
           </div>
         </article>
 
-        <!-- Project 3: Interface Adjudicator -->
+        <!-- Project 4: Interface Adjudicator -->
         <article class="project-row">
           <div class="project-copy">
             <h3>Interface Adjudicator</h3>
@@ -313,28 +336,6 @@
                 <code class="cli-cmd" id="uvx-cmd">uvx interface-adjudicator</code>
                 <button type="button" class="text-action" id="copy-uvx">Copy</button>
                 <span class="copy-feedback" id="copy-uvx-status" role="status" aria-live="polite"></span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4: Lymphoma Survival with Missing Genetic Tests -->
-        <article class="project-row">
-          <div class="project-copy">
-            <h3>Lymphoma Survival with Missing Genetic Tests</h3>
-            <p>Builds survival models for diffuse large B-cell lymphoma from real-world data, and separates the value of genetic tests from the bias of who gets tested.</p>
-            <p class="project-links">
-              <a href="https://github.com/TLDDODO/survival-analysis-dlbcl" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </p>
-          </div>
-          <div class="project-visual">
-            <div class="cohort-visual">
-              <div class="cohort-header">1,001 DLBCL patients</div>
-              <svg id="cohort-grid" class="cohort-svg" viewBox="0 0 616 108" role="img" aria-label="1,001 patients arranged in a 77 by 13 dot grid: 75 dark dots with complete clinical and FISH data, 448 medium gray dots with complete clinical data and incomplete FISH, and 478 light gray dots with missing clinical fields."></svg>
-              <div class="cohort-legend">
-                <span class="cohort-key"><span class="cohort-swatch cohort-swatch--fish"></span>75 clinical and FISH data complete</span>
-                <span class="cohort-key"><span class="cohort-swatch cohort-swatch--clin"></span>448 clinical data complete, FISH incomplete</span>
-                <span class="cohort-key"><span class="cohort-swatch cohort-swatch--miss"></span>478 missing clinical fields</span>
               </div>
             </div>
           </div>
