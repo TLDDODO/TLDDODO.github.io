@@ -63,7 +63,7 @@
   const ICD_EXAMPLES = [
     {
       diagnosis: "SEPSIS;PNEUMONIA;TELEMETRY",
-      status: "high confidence",
+      status: "needs review",
       rows: [
         { quote: '"SEPSIS"', icd9: "995.91", title: "Sepsis", icd10: "A41.9" },
         { quote: '"PNEUMONIA"', icd9: "486", title: "Pneumonia, organism unspecified", icd10: "J18.9" },
