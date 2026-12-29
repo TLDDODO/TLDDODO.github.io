@@ -772,6 +772,23 @@
   /* =========================================================
      2. PROJECT 1: COPY CLI COMMAND
      ========================================================= */
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }
+  }
+
   function initCopyUvx() {
     const btn = document.getElementById("copy-uvx");
     const cmd = document.getElementById("uvx-cmd");
@@ -779,24 +796,33 @@
     if (!btn || !cmd) return;
 
     btn.addEventListener("click", async () => {
-      const text = cmd.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        if (status) status.textContent = "Copied";
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        if (status) status.textContent = "Copied";
-      }
+      await copyText(cmd.textContent.trim());
+      if (status) status.textContent = "Copied";
       setTimeout(() => {
         if (status) status.textContent = "";
       }, 1800);
+    });
+  }
+
+  /* mailto: does nothing on computers without a mail app, so a click also
+     copies the address and says so. The mail app still opens where there is one. */
+  function initEmailLinks() {
+    document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+      const address = link.getAttribute("href").slice("mailto:".length);
+      const status = document.createElement("span");
+      status.className = "email-feedback";
+      status.setAttribute("role", "status");
+      link.after(status);
+      link.parentElement.classList.add("has-email-feedback");
+      let timer;
+      link.addEventListener("click", async () => {
+        const ok = await copyText(address);
+        status.textContent = ok ? `Copied ${address}` : address;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          status.textContent = "";
+        }, 4000);
+      });
     });
   }
 
@@ -938,6 +964,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     setupThemeToggle();
     initCopyUvx();
+    initEmailLinks();
     initIcdDemo();
     initRnaSeqRace();
     initCohortGrid();

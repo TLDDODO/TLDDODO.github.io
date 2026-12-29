@@ -786,6 +786,19 @@ button:focus-visible,
   color: var(--ink-muted);
 }
 
+.has-email-feedback {
+  position: relative;
+}
+
+.email-feedback {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
 /* Project 2: ICD-9 real examples */
 .icd-tabs {
   display: flex;
