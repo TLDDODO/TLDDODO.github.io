@@ -68,6 +68,7 @@
         { quote: '"SEPSIS"', icd9: "995.91", title: "Sepsis", icd10: "A41.9" },
         { quote: '"PNEUMONIA"', icd9: "486", title: "Pneumonia, organism unspecified", icd10: "J18.9" },
       ],
+      note: "Both codes match the text, but the rules do not allow 995.91 to come first, so a person checks it.",
     },
     {
       diagnosis: "PNEUMONIA/HYPOGLCEMIA/SYNCOPE",
@@ -865,11 +866,16 @@
           <tbody>${rows}</tbody>
         </table>`;
 
+      const note = ex.note
+        ? `<p class="icd-note">${escapeHtml(ex.note)}</p>`
+        : "";
+
       panel.innerHTML = `
         <div class="icd-meta">
           <span class="icd-status ${statusClass}">${escapeHtml(ex.status)}</span>
         </div>
         ${body}
+        ${note}
       `;
 
       tabs.forEach((tab, i) => {
