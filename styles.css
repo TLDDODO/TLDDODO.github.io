@@ -844,7 +844,7 @@ button:focus-visible,
 
 .icd-panel {
   padding-top: 14px;
-  min-height: 202px;
+  min-height: 203px;
 }
 
 .icd-meta {
@@ -912,6 +912,13 @@ button:focus-visible,
   font-size: 13px;
   color: var(--ink);
   white-space: nowrap;
+}
+
+.icd-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
 }
 
 /* Project 3: RNA-seq 24.7x race */
@@ -1218,7 +1225,7 @@ button:focus-visible,
   }
 
   .icd-panel {
-    min-height: 220px;
+    min-height: 288px;
   }
 
   .strip-controls {
